@@ -1,0 +1,414 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Jeu de Dao qui Poutre — Beta v0.8</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Crimson+Pro:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;}
+#app{min-height:580px;}
+.fire-title{font-family:'Cinzel',serif;font-size:22px;font-weight:900;text-align:center;letter-spacing:2px;background:linear-gradient(180deg,#fff8c0 0%,#ffcc00 20%,#ff8800 50%,#cc2200 80%,#660000 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 6px #ff6600) drop-shadow(0 0 14px #ff3300);animation:fireflicker 1.8s ease-in-out infinite alternate;}
+@keyframes fireflicker{0%{filter:drop-shadow(0 0 5px #ff6600) drop-shadow(0 0 12px #ff3300);}30%{filter:drop-shadow(0 0 8px #ffaa00) drop-shadow(0 0 18px #ff5500);}60%{filter:drop-shadow(0 0 4px #ff4400) drop-shadow(0 0 10px #cc2200);}100%{filter:drop-shadow(0 0 10px #ffcc00) drop-shadow(0 0 22px #ff6600);}}
+#menu{display:flex;flex-direction:column;align-items:center;padding:24px 12px;gap:14px;}
+.menu-btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.mcard{background:#1e1040;border:2px solid #6030c0;border-radius:12px;padding:14px 20px;cursor:pointer;text-align:center;transition:all .18s;min-width:120px;}
+.mcard:hover,.mcard.on{border-color:#e0a0ff;background:#2e1860;box-shadow:0 0 10px #8040e040;}
+.mi{font-size:24px;margin-bottom:4px;}.mt{font-family:'Cinzel',serif;font-size:12px;color:#e0c0ff;font-weight:600;}
+.rules-btn{background:#1e1040;border:2px solid #6030c0;border-radius:12px;padding:10px 22px;cursor:pointer;text-align:center;transition:all .18s;}
+.rules-btn:hover{border-color:#e0a0ff;background:#2e1860;}
+.stitle{font-family:'Cinzel',serif;font-size:11px;color:#c0a0f0;letter-spacing:2px;}
+.prow{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.plbl{font-family:'Cinzel',serif;font-size:11px;color:#c0a0f0;font-weight:600;}
+.clist{display:flex;flex-direction:column;gap:5px;}
+.ccard{background:#1a0e30;border:2px solid #4020a0;border-radius:10px;padding:8px 10px;cursor:pointer;width:140px;transition:all .18s;}
+.ccard:hover:not(.locked){border-color:#c080ff;background:#2e1860;}
+.ccard.on{border-color:#e0c0ff;background:#2a1650;box-shadow:0 0 8px #8040e060;}
+.ccard.locked{opacity:.4;cursor:not-allowed;}
+.ci{font-size:18px;text-align:center;}.cn{font-family:'Cinzel',serif;font-size:10px;color:#e0c0ff;text-align:center;margin:2px 0;font-weight:600;}
+.cd{font-size:8.5px;color:#a080d0;text-align:center;}
+.csp{display:flex;gap:3px;justify-content:center;margin-top:3px;}
+.pip{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.gbtn{font-family:'Cinzel',serif;font-size:11px;padding:8px 26px;border-radius:18px;border:2px solid #8040d0;background:#1e0d40;color:#e0c0ff;cursor:pointer;transition:all .18s;font-weight:600;}
+.gbtn:hover:not(:disabled){background:#3020a0;border-color:#e0a0ff;box-shadow:0 0 8px #8040e050;}
+.gbtn:disabled{opacity:.4;cursor:not-allowed;}
+#rules-panel{display:none;position:fixed;inset:0;background:rgba(4,2,14,.97);z-index:200;overflow-y:auto;padding:20px 16px;}
+#rules-panel.show{display:block;}
+.rules-inner{max-width:560px;margin:0 auto;}
+.rules-inner h2{font-family:'Cinzel',serif;font-size:18px;color:#e0c0ff;margin-bottom:14px;text-align:center;}
+.rules-inner h3{font-family:'Cinzel',serif;font-size:13px;color:#c0a0ff;margin:12px 0 5px;border-bottom:1px solid #2a1a50;padding-bottom:3px;}
+.rules-inner p,.rules-inner li{font-size:11px;color:#c0b0e0;line-height:1.6;margin-bottom:4px;}
+.rules-inner ul{padding-left:14px;}
+.rules-inner .gem-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
+.rules-inner .gem-tag{font-size:10px;padding:2px 8px;border-radius:10px;font-family:'Cinzel',serif;}
+.close-rules{display:block;margin:16px auto 0;font-family:'Cinzel',serif;font-size:11px;padding:8px 24px;border-radius:16px;border:2px solid #8040d0;background:#1e0d40;color:#e0c0ff;cursor:pointer;}
+.close-rules:hover{background:#3020a0;}
+#game{display:none;padding:6px 4px;}
+.gtop{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;}
+.gtop .fire-title{font-size:13px;}
+.xbtn{font-family:'Cinzel',serif;font-size:9px;padding:3px 10px;border-radius:9px;border:1px solid #4020a0;background:#1a0d30;color:#c0a0f0;cursor:pointer;}
+.xbtn:hover{color:#e0c0ff;border-color:#c080ff;}
+.arena{display:flex;gap:6px;align-items:flex-start;justify-content:center;flex-wrap:wrap;}
+.panel{width:140px;background:#0d0b1d;border-radius:10px;border:1px solid #2a1840;padding:7px 6px;flex-shrink:0;transition:border-color .2s,box-shadow .2s;}
+.panel.active{border-color:#7030c0;box-shadow:0 0 0 2px #2a1050;}
+.pn{font-family:'Cinzel',serif;font-size:10px;color:#e0c0ff;text-align:center;font-weight:600;}
+.pc{font-size:8.5px;color:#7060a0;text-align:center;margin-bottom:5px;}
+.bl{font-size:8px;color:#8070b0;display:flex;justify-content:space-between;margin-bottom:1px;}
+.bw{background:#181230;border-radius:3px;height:6px;overflow:hidden;margin-bottom:4px;}
+.bf{height:100%;border-radius:3px;transition:width .4s;}
+.hf{background:#4070ff;}.mf{background:#9030d0;}
+.sl{font-size:8px;color:#8070b0;margin:5px 0 3px;}
+.sp{width:100%;padding:3px 5px;border-radius:5px;border:1px solid #2a1840;background:#130f26;color:#c090e0;font-size:8px;font-family:'Crimson Pro',serif;cursor:pointer;text-align:left;margin-bottom:2px;transition:all .15s;line-height:1.3;}
+.sp:hover:not(:disabled){background:#2a1850;border-color:#6030b0;}
+.sp:disabled{opacity:.28;cursor:not-allowed;}
+.sp.ult{border-color:#5030a0;color:#e0b0ff;}
+.sc{font-size:7px;color:#6050a0;display:block;}
+.ph{font-size:8px;text-align:center;padding:2px 4px;border-radius:4px;margin-top:4px;}
+.ph-free{background:#1a0d2e;color:#c060ff;border:1px solid #3a1870;}
+.ph-move{background:#0a1c0e;color:#38a848;border:1px solid #1a4828;}
+.ph-busy{background:#1a1010;color:#806060;}
+.garea{flex-shrink:0;}
+.st{text-align:center;font-size:10px;color:#c89aff;min-height:14px;margin-bottom:1px;font-family:'Cinzel',serif;letter-spacing:.4px;}
+.sb{text-align:center;font-size:9px;color:#7050a0;min-height:12px;margin-bottom:3px;}
+.grid-wrap{position:relative;}
+.grid{display:grid;grid-template-columns:repeat(8,40px);gap:2px;background:#0d0b1d;padding:5px;border-radius:10px;border:1px solid #251840;}
+.cell{width:40px;height:40px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:600;font-family:'Cinzel',serif;cursor:pointer;border:1.5px solid transparent;transition:transform .15s;position:relative;user-select:none;}
+.cell:hover:not(.fz){transform:scale(1.08);}
+.cell.sel{border-color:#fff!important;box-shadow:0 0 0 2px #8030d0;transform:scale(1.08);}
+.cell.fz{cursor:not-allowed;box-shadow:0 0 8px 3px #a0d8ff80,inset 0 0 8px #c0eaff40;border-color:#80c8ff!important;animation:ice-pulse 1.6s ease-in-out infinite alternate;}
+@keyframes ice-pulse{from{box-shadow:0 0 6px 2px #80c8ff60,inset 0 0 6px #c0eaff30;}to{box-shadow:0 0 14px 5px #b0e4ffa0,inset 0 0 12px #e0f6ff60;}}
+.cell.fz::after{content:'❄';position:absolute;font-size:14px;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.85;text-shadow:0 0 6px #a0d8ff;}
+.cell.out{animation:popout .3s ease-in forwards;}
+@keyframes popout{to{transform:scale(1.5);opacity:0;}}
+.notif{position:absolute;left:0;right:0;text-align:center;font-family:'Cinzel',serif;font-weight:700;pointer-events:none;z-index:15;animation:notifani 1.8s ease-out forwards;}
+@keyframes notifani{0%{opacity:0;transform:translateY(8px) scale(.7);}15%{opacity:1;transform:translateY(0) scale(1.1);}65%{opacity:1;transform:scale(1);}100%{opacity:0;transform:translateY(-20px);}}
+.notif-mana{font-size:13px;color:#c060ff;top:6%;}
+.notif-combo{font-size:17px;color:#ffd700;top:24%;}
+.notif-bonus{font-size:22px;color:#60ff90;top:40%;text-shadow:0 0 16px #00ff6090;}
+.notif-xmana{font-size:15px;color:#d080ff;top:58%;}
+.notif-dmg{font-size:14px;color:#ff5030;top:14%;}
+.end-overlay{display:none;position:absolute;inset:0;background:rgba(3,1,10,.95);border-radius:10px;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:100;}
+.end-overlay.show{display:flex;}
+.end-overlay h2{font-family:'Cinzel',serif;font-size:20px;color:#ffd700;}
+.log-wrap{margin-top:5px;background:#0a0818;border:1px solid #251840;border-radius:8px;width:338px;}
+.log-header{display:flex;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #1a1238;}
+.log-title{font-family:'Cinzel',serif;font-size:8px;color:#8070b0;letter-spacing:1px;}
+.log-nav{display:flex;gap:3px;}
+.log-nav button{font-size:9px;width:18px;height:18px;border-radius:4px;border:1px solid #2a1a50;background:#110d26;color:#9070c0;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.log-nav button:hover:not(:disabled){background:#251840;color:#e0c0ff;}
+.log-nav button:disabled{opacity:.3;cursor:default;}
+.log-body{padding:4px 6px;height:90px;overflow:hidden;}
+.log-line{font-size:9px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.log-line.turn-start{color:#c89aff;font-family:'Cinzel',serif;border-top:1px solid #1a1238;margin-top:2px;padding-top:2px;}
+.log-line.spell{color:#c060ff;}.log-line.match{color:#60d0ff;}
+.log-line.dmg{color:#ff7050;}.log-line.heal{color:#50e080;}
+.log-line.bonus{color:#60ff90;font-weight:600;}
+.log-line.freeze{color:#80c8ff;}.log-line.skip{color:#f0a030;}
+.log-line.win{color:#ffd700;font-family:'Cinzel',serif;}
+.log-line.cascade{color:#d0a020;}.log-line.desinte{color:#ff80c0;}
+</style></head><body><div id="app">
+
+<div id="rules-panel">
+  <div class="rules-inner">
+    <h2>📖 Règles du jeu</h2>
+    <h3>Objectif</h3>
+    <p>Réduire les points de vie de l'adversaire à zéro en lui lançant des sorts. Les associations de gemmes ne font pas de dégâts — elles remplissent votre mana pour lancer des sorts.</p>
+    <h3>Déroulement d'un tour</h3>
+    <ul>
+      <li><strong>1. Sort (optionnel)</strong> — cliquez un sort dans votre panneau si vous avez assez de mana. Un seul sort par tour.</li>
+      <li><strong>2. Association</strong> — échangez deux gemmes adjacentes pour aligner 3 gemmes identiques ou plus.</li>
+      <li><strong>3. Fin de tour</strong> — le tour passe automatiquement après votre association.</li>
+    </ul>
+    <h3>Mana gagné par association</h3>
+    <ul>
+      <li>3 gemmes = 10 mana (valeur de base)</li>
+      <li>4 gemmes = 15 mana</li>
+      <li>5 gemmes = 22 mana + <strong>tour bonus !</strong></li>
+      <li>6+ gemmes = valeur progressive</li>
+    </ul>
+    <p><strong>Spécialité de classe (+15%)</strong> — si la couleur associée est une spécialité de votre classe, vous gagnez +15% de mana.</p>
+    <p><strong>Hors spécialité (−50%)</strong> — si la couleur n'est PAS une spécialité, vous ne gagnez que la moitié du mana. Concentrez-vous sur vos couleurs !</p>
+    <h3>Tour bonus</h3>
+    <p>Aligner 5 gemmes identiques (en ligne, en L, en T, en croix…) vous donne un <strong>tour bonus complet</strong> avec un sort disponible. Si vous faites à nouveau 5 gemmes dans ce tour bonus : +25 mana puis le tour passe.</p>
+    <h3>Gemmes gelées ❄</h3>
+    <p>Un halo bleu pulsant indique une gemme gelée. Elle ne peut pas être déplacée (sauf par la Sorcière) mais peut être détruite par un alignement naturel.</p>
+    <h3>Classes</h3>
+    <ul>
+      <li><strong>Sorcière</strong> 🧙‍♀️ — 50 PV, 150 mana max. Spécialités : Feu, Glace, Foudre. Peut déplacer les gemmes gelées.</li>
+      <li><strong>Nécromancien</strong> 💀 — 90 PV, 120 mana max. Spécialités : Nécro, Magie. Sorts de drain et de contrôle.</li>
+    </ul>
+    <h3>Gemmes</h3>
+    <div class="gem-row">
+      <span class="gem-tag" style="background:#240806;color:#d84020;border:1px solid #801808;">Feu</span>
+      <span class="gem-tag" style="background:#081624;color:#70b8f8;border:1px solid #205888;">Glace</span>
+      <span class="gem-tag" style="background:#201800;color:#d0a018;border:1px solid #786008;">Foudre</span>
+      <span class="gem-tag" style="background:#081808;color:#30a050;border:1px solid #185028;">Magie</span>
+      <span class="gem-tag" style="background:#100618;color:#8850c8;border:1px solid #401870;">Nécro</span>
+      <span class="gem-tag" style="background:#121218;color:#8080a0;border:1px solid #404050;">Physiq.</span>
+    </div>
+    <h3>Conseils</h3>
+    <ul>
+      <li>Accumulez du mana avant d'attaquer plutôt que de lancer des petits sorts tôt.</li>
+      <li>Cherchez les alignements de 5 pour enchaîner un tour bonus.</li>
+      <li>Concentrez-vous sur les gemmes de votre spécialité — les autres rapportent deux fois moins.</li>
+      <li>La Sorcière est fragile mais très offensive. Le Nécromancien survit mieux grâce à ses sorts de soin.</li>
+    </ul>
+    <button class="close-rules" onclick="closeRules()">Fermer les règles</button>
+  </div>
+</div>
+
+<div id="menu">
+  <div class="fire-title">Jeu de Dao qui Poutre</div>
+  <div style="font-family:'Cinzel',serif;font-size:9px;color:#6040a0;text-align:center;margin-top:-8px;">Beta v0.8</div>
+  <div class="menu-btn-row">
+    <div class="mcard" id="mc-ai" onclick="pickMode('ai')"><div class="mi">🤖</div><div class="mt">vs IA</div></div>
+    <div class="mcard" id="mc-pv" onclick="pickMode('pvp')"><div class="mi">⚔️</div><div class="mt">2 Joueurs</div></div>
+    <div class="rules-btn" onclick="openRules()"><div class="mi">📖</div><div class="mt">Règles</div></div>
+  </div>
+  <div id="csel" style="display:none;width:100%;max-width:520px;">
+    <div class="stitle" style="margin-bottom:8px;">Choisissez vos classes</div>
+    <div class="prow" id="prow"></div>
+    <div style="text-align:center;margin-top:12px;"><button class="gbtn" id="startbtn" disabled onclick="startGame()">Lancer la partie</button></div>
+  </div>
+</div>
+
+<div id="game">
+  <div class="gtop">
+    <button class="xbtn" onclick="goMenu()">← Menu</button>
+    <div class="fire-title">Jeu de Dao qui Poutre</div>
+    <span style="font-family:'Cinzel',serif;font-size:8px;color:#6040a0;">β0.8</span>
+  </div>
+  <div class="arena">
+    <div class="panel" id="pan0"></div>
+    <div class="garea" style="position:relative;">
+      <div class="st" id="st"></div>
+      <div class="sb" id="sb"></div>
+      <div class="grid-wrap">
+        <div class="grid" id="grid"></div>
+        <div class="end-overlay" id="end-overlay">
+          <h2 id="end-title"></h2>
+          <button class="gbtn" onclick="replayGame()">Rejouer</button>
+          <button class="gbtn" onclick="goMenu()">Menu</button>
+        </div>
+      </div>
+      <div class="log-wrap">
+        <div class="log-header">
+          <div class="log-title">⚔ Journal de combat</div>
+          <div class="log-nav">
+            <button id="log-up" onclick="logScroll(-1)">▲</button>
+            <button id="log-dn" onclick="logScroll(1)">▼</button>
+          </div>
+        </div>
+        <div class="log-body" id="log-body"></div>
+      </div>
+    </div>
+    <div class="panel" id="pan1"></div>
+  </div>
+</div>
+
+</div><script>
+const T={MATCH_ANIM:380,CASCADE_GAP:520,AI_THINK:850,AI_MOVE:480,BONUS_PAUSE:1100,SKIP_PAUSE:1300,DESINTE_CASCADE:420};
+const GEMS=[
+  {id:'red',   name:'Feu',    col:'#d84020',bg:'#240806',brd:'#801808'},
+  {id:'white', name:'Glace',  col:'#70b8f8',bg:'#081624',brd:'#205888'},
+  {id:'yellow',name:'Foudre', col:'#d0a018',bg:'#201800',brd:'#786008'},
+  {id:'green', name:'Magie',  col:'#30a050',bg:'#081808',brd:'#185028'},
+  {id:'black', name:'Nécro',  col:'#8850c8',bg:'#100618',brd:'#401870'},
+  {id:'gray',  name:'Physiq.',col:'#8080a0',bg:'#121218',brd:'#404050'},
+];
+const NG=GEMS.length,NR=8,NC=8;
+const CLASSDEFS={
+  witch:{name:'Sorcière',icon:'🧙‍♀️',maxHp:50,maxMana:150,startMana:10,specs:['red','white','yellow'],canMoveFrozen:true,
+    spells:[
+      {name:'Boule de feu',icon:'🔥',cost:10,apply(a,d){dmg(d,5);destroySpecGems(d,5);}},
+      {name:'Foudre',icon:'⚡',cost:22,apply(a,d){dmg(d,12);}},
+      {name:'Blizzard',icon:'❄️',cost:50,apply(a,d){dmg(d,15);freezeRandom(5);}},
+      {name:'Désintégration',icon:'💥',cost:60,ultimate:true,isDesinte:true,apply(a,d){dmg(d,40);}},
+    ]},
+  necro:{name:'Nécromancien',icon:'💀',maxHp:90,maxMana:120,startMana:10,specs:['black','green'],canMoveFrozen:false,
+    spells:[
+      {name:'Toucher nécrotique',icon:'🖤',cost:20,apply(a,d){dmg(d,10);}},
+      {name:'Aspiration de vie',icon:'🩸',cost:40,apply(a,d){dmg(d,15);heal(a,5);}},
+      {name:'Délabrement mental',icon:'🌑',cost:60,apply(a,d){dmg(d,20);convertToBlack(8);}},
+      {name:'Réveiller les morts',icon:'☠️',cost:90,ultimate:true,apply(a,d){dmg(d,20);d.skipNext=true;log('skip','⏸ '+d.name+' passera son prochain tour');}},
+    ]},
+  paladin:{name:'Paladin',icon:'🛡️',locked:true,specs:['green','gray'],maxHp:70,maxMana:120,startMana:0,canMoveFrozen:false,spells:[]},
+  barbare:{name:'Barbare',icon:'🪓',locked:true,specs:['gray'],maxHp:110,maxMana:80,startMana:0,canMoveFrozen:false,spells:[]},
+};
+let G={},_mode=null,_choices=[null,null],LOG_LINES=[],LOG_OFFSET=0;
+const LOG_VIS=5;
+
+function manaForLen(n){if(n<=2)return 0;if(n===3)return 10;const base=n===4?17:n===5?25:25+(n-5)*8;return Math.round(base*0.9);}
+function calcMana(len,gid,specs){const base=manaForLen(len);if(base===0)return 0;const isSpec=gid&&specs.includes(gid);const isOff=gid&&!specs.includes(gid);let mult=1;if(isSpec)mult=1.15;if(isOff)mult=0.5;return Math.max(1,Math.round(base*mult));}
+function manaTag(len,gid,specs){if(len===3)return gid&&specs.includes(gid)?' (+15% spé)':'';const isSpec=gid&&specs.includes(gid);const isOff=gid&&!specs.includes(gid);if(isSpec)return' (−10%+15% spé)';if(isOff)return' (−50% hors spé)';return' (−10%)';}
+
+function openRules(){document.getElementById('rules-panel').classList.add('show');}
+function closeRules(){document.getElementById('rules-panel').classList.remove('show');}
+function log(type,text){LOG_LINES.push({type,text});LOG_OFFSET=Math.max(0,LOG_LINES.length-LOG_VIS);renderLog();}
+function logScroll(d){LOG_OFFSET=Math.max(0,Math.min(LOG_LINES.length-LOG_VIS,LOG_OFFSET+d));renderLog();}
+function renderLog(){
+  const body=document.getElementById('log-body');if(!body)return;
+  body.innerHTML=LOG_LINES.slice(LOG_OFFSET,LOG_OFFSET+LOG_VIS).map(l=>`<div class="log-line ${l.type}">${l.text}</div>`).join('');
+  const up=document.getElementById('log-up'),dn=document.getElementById('log-dn');
+  if(up)up.disabled=(LOG_OFFSET<=0);if(dn)dn.disabled=(LOG_OFFSET>=LOG_LINES.length-LOG_VIS);
+}
+function pickMode(m){_mode=m;document.getElementById('mc-ai').classList.toggle('on',m==='ai');document.getElementById('mc-pv').classList.toggle('on',m==='pvp');buildClassSelect();document.getElementById('csel').style.display='block';}
+function buildClassSelect(){
+  _choices=[null,null];const row=document.getElementById('prow');row.innerHTML='';
+  const labels=_mode==='pvp'?['Joueur 1','Joueur 2']:['Votre classe','Classe IA'];
+  labels.forEach((lbl,pi)=>{
+    const col=document.createElement('div');col.className='pcol';col.innerHTML=`<div class="plbl">${lbl}</div>`;
+    const list=document.createElement('div');list.className='clist';
+    Object.entries(CLASSDEFS).forEach(([key,cls])=>{
+      const card=document.createElement('div');card.className='ccard'+(cls.locked?' locked':'');
+      card.innerHTML=`<div class="ci">${cls.icon}</div><div class="cn">${cls.name}</div><div class="cd">${cls.locked?'Bientôt':'PV:'+cls.maxHp+' M:'+cls.maxMana}</div><div class="csp">${(cls.specs||[]).map(s=>`<span class="pip" style="background:${GEMS.find(g=>g.id===s).col}"></span>`).join('')}</div>`;
+      if(!cls.locked)card.onclick=()=>{list.querySelectorAll('.ccard').forEach(c=>c.classList.remove('on'));card.classList.add('on');_choices[pi]=key;document.getElementById('startbtn').disabled=_choices.some(x=>!x);};
+      list.appendChild(card);
+    });
+    col.appendChild(list);row.appendChild(col);
+  });
+}
+function startGame(){document.getElementById('menu').style.display='none';document.getElementById('game').style.display='block';initGame(_mode,_choices[0],_choices[1]);}
+function goMenu(){document.getElementById('game').style.display='none';document.getElementById('menu').style.display='flex';}
+function replayGame(){initGame(G.mode,G.players[0].key,G.players[1].key);}
+
+function safeGem(grid,r,c){const forbidden=new Set();if(c>=2&&grid[r][c-1].gem>=0&&grid[r][c-1].gem===grid[r][c-2].gem)forbidden.add(grid[r][c-1].gem);if(r>=2&&grid[r-1][c].gem>=0&&grid[r-1][c].gem===grid[r-2][c].gem)forbidden.add(grid[r-1][c].gem);const cands=Array.from({length:NG},(_,i)=>i).filter(i=>!forbidden.has(i));return cands[Math.floor(Math.random()*cands.length)]??Math.floor(Math.random()*NG);}
+function mkGrid(){const g=Array.from({length:NR},()=>Array.from({length:NC},()=>({gem:-1,frozen:false})));for(let r=0;r<NR;r++)for(let c=0;c<NC;c++)g[r][c].gem=safeGem(g,r,c);return g;}
+function fillGrid(grid){for(let c=0;c<NC;c++)for(let r=0;r<NR;r++)if(grid[r][c].gem<0)grid[r][c].gem=safeGem(grid,r,c);}
+
+function initGame(mode,key0,key1){
+  LOG_LINES=[];LOG_OFFSET=0;hideEndOverlay();
+  function mkP(pi,key){const d=CLASSDEFS[key];return{name:mode==='pvp'?'Joueur '+(pi+1):(pi===0?'Vous':'IA'),key,def:d,hp:d.maxHp,maxHp:d.maxHp,mana:d.startMana,maxMana:d.maxMana,skipNext:false};}
+  G={mode,players:[mkP(0,key0),mkP(1,key1)],grid:mkGrid(),turn:0,phase:'free',spellDone:false,bonusUsed:false,sel:null};
+  render();renderLog();beginTurn();
+}
+function beginTurn(){G.spellDone=false;G.sel=null;G.phase='free';const p=G.players[G.turn];log('turn-start','── Tour de '+p.name+' ('+p.def.name+') ──');setSt(p.name+' — jouez un sort ou une association');setSb('');render();if(!isHuman())setTimeout(aiTurn,T.AI_THINK);}
+function isHuman(){return G.mode==='pvp'||G.turn===0;}
+
+function onSpellClick(si){
+  if(G.phase==='busy'||G.phase==='over')return;if(!isHuman()||G.spellDone)return;
+  const att=G.players[G.turn],def=G.players[1-G.turn];const sp=att.def.spells[si];
+  if(!sp||att.mana<sp.cost)return;
+  att.mana-=sp.cost;G.spellDone=true;log('spell',att.def.icon+' '+att.name+' lance '+sp.name+' (−'+sp.cost+' mana)');
+  if(sp.isDesinte){
+    sp.apply(att,def);if(G.phase==='over'){render();showEndOverlay();return;}
+    setSt(att.def.icon+' Désintégration !');G.phase='busy';render();
+    setTimeout(()=>runDesinteCascades(att,()=>{if(G.phase==='over'){showEndOverlay();return;}G.phase='move';setSt(att.name+' — Faites maintenant une association');setSb('');render();}),T.DESINTE_CASCADE);
+  } else {
+    sp.apply(att,def);if(G.phase==='over'){render();showEndOverlay();return;}
+    setSt(att.def.icon+' '+sp.name+' !');G.phase='move';setSb('Maintenant faites une association');render();
+  }
+}
+function runDesinteCascades(att,done){
+  const origins=[];for(let r=0;r<=NR-3;r++)for(let c=0;c<=NC-3;c++)origins.push({r,c});
+  shuffle(origins).slice(0,4).forEach(({r,c})=>{for(let dr=0;dr<3;dr++)for(let dc=0;dc<3;dc++)G.grid[r+dr][c+dc]={gem:-1,frozen:false};});
+  log('desinte','💥 4 blocs 3×3 détruits');applyGravity(G.grid);fillGrid(G.grid);render();
+  const casc=findMatches(G.grid);
+  if(casc.length){resolveCascadeChain(casc,att,0,false,had5=>{if(had5&&!G.bonusUsed){G.bonusUsed=true;log('bonus','★ Tour Bonus via Désintégration !');}done();});}
+  else{done();}
+}
+function onCellClick(r,c){
+  if(G.phase==='busy'||G.phase==='over')return;if(!isHuman())return;
+  const att=G.players[G.turn];if(G.grid[r][c].frozen&&!att.def.canMoveFrozen)return;
+  if(G.phase==='free')G.phase='move';if(G.phase!=='move')return;
+  if(!G.sel){G.sel={r,c};renderGrid();return;}
+  const{r:r1,c:c1}=G.sel;G.sel=null;
+  if(r1===r&&c1===c){renderGrid();return;}
+  if(Math.abs(r1-r)+Math.abs(c1-c)!==1){if(!(G.grid[r][c].frozen&&!att.def.canMoveFrozen))G.sel={r,c};renderGrid();return;}
+  if(G.grid[r][c].frozen&&!att.def.canMoveFrozen){renderGrid();return;}
+  swapCells(r1,c1,r,c);const matches=findMatches(G.grid);
+  if(!matches.length){swapCells(r1,c1,r,c);setSb('Aucune combinaison !');renderGrid();return;}
+  G.phase='busy';renderGrid();
+  resolveCascadeChain(matches,att,0,false,had5=>{if(G.phase==='over'){showEndOverlay();return;}endMove(had5);});
+}
+function resolveCascadeChain(matches,manaTarget,depth,had5,cb){
+  let maxGroup=0;matches.forEach(m=>{if(m.length>maxGroup)maxGroup=m.length;});
+  const newHad5=had5||(maxGroup>=5);
+  matches.forEach(m=>m.forEach(({r,c})=>{const e=cellEl(r,c);if(e)e.classList.add('out');}));
+  setTimeout(()=>{
+    let totalMana=0;
+    matches.forEach(m=>{
+      const len=m.length;const gid=GEMS[G.grid[m[0].r][m[0].c].gem]?.id;
+      const gemName=gid?GEMS.find(g=>g.id===gid)?.name:'?';
+      const mana=calcMana(len,gid,manaTarget.def.specs);totalMana+=mana;
+      const tag=manaTag(len,gid,manaTarget.def.specs);
+      const line=len+'× '+gemName+(len>=5?' ⭐':'')+' +'+mana+' mana'+tag;
+      if(depth===0)log('match','◆ '+line);else log('cascade','  ↪ Cascade '+depth+' · '+line);
+    });
+    manaTarget.mana=Math.min(manaTarget.maxMana,manaTarget.mana+totalMana);
+    matches.forEach(m=>m.forEach(({r,c})=>{G.grid[r][c]={gem:-1,frozen:false};}));
+    applyGravity(G.grid);fillGrid(G.grid);render();
+    if(totalMana>0)notify('notif-mana','+'+totalMana+' mana',0);
+    if(depth>0)notify('notif-combo','⚡ Cascade '+depth+'!',150);
+    if(maxGroup>=5)notify('notif-bonus','⭐ 5 gemmes !',300);
+    const next=findMatches(G.grid);
+    if(next.length){setTimeout(()=>resolveCascadeChain(next,manaTarget,depth+1,newHad5,cb),T.CASCADE_GAP);}
+    else{cb(newHad5);}
+  },T.MATCH_ANIM);
+}
+function endMove(had5){
+  if(G.phase==='over')return;
+  if(had5){
+    if(!G.bonusUsed){G.bonusUsed=true;log('bonus','★ TOUR BONUS — '+G.players[G.turn].name+' rejoue !');notify('notif-bonus','★ TOUR BONUS !',0);setSt('★ '+G.players[G.turn].name+' rejoue !');setSb('Combinaison de 5 gemmes !');render();setTimeout(()=>{G.spellDone=false;G.phase='free';setSt(G.players[G.turn].name+' — Tour Bonus · sort ou association');setSb('');render();if(!isHuman())setTimeout(aiTurn,T.AI_THINK);},T.BONUS_PAUSE);}
+    else{G.players[G.turn].mana=Math.min(G.players[G.turn].maxMana,G.players[G.turn].mana+25);log('bonus','★ Nouveau 5× · +25 mana');notify('notif-xmana','+25 mana bonus',0);render();setTimeout(nextTurn,T.BONUS_PAUSE);}
+  } else{nextTurn();}
+}
+function nextTurn(){
+  G.bonusUsed=false;G.sel=null;G.turn=1-G.turn;const next=G.players[G.turn];
+  if(next.skipNext){next.skipNext=false;log('skip','⏸ '+next.name+' passe son tour');setSt(next.name+' passe son tour !');setSb('');render();setTimeout(()=>{G.turn=1-G.turn;G.bonusUsed=false;beginTurn();},T.SKIP_PAUSE);return;}
+  beginTurn();
+}
+function aiTurn(){
+  if(G.phase==='over'||G.turn!==1)return;const att=G.players[1],def=G.players[0];
+  if(!G.spellDone){
+    const castable=att.def.spells.map((sp,i)=>({sp,i})).filter(({sp})=>att.mana>=sp.cost).sort((a,b)=>b.sp.cost-a.sp.cost);
+    if(castable.length){const{sp}=castable[0];att.mana-=sp.cost;G.spellDone=true;log('spell',att.def.icon+' IA lance '+sp.name+' (−'+sp.cost+' mana)');
+      if(sp.isDesinte){sp.apply(att,def);if(G.phase==='over'){render();showEndOverlay();return;}G.phase='busy';render();setTimeout(()=>runDesinteCascades(att,()=>{if(G.phase==='over'){showEndOverlay();return;}G.phase='move';render();setTimeout(aiDoMove,T.AI_MOVE);}),T.DESINTE_CASCADE);return;}
+      else{sp.apply(att,def);if(G.phase==='over'){render();showEndOverlay();return;}setSt('IA lance '+sp.name+' !');render();}}
+  }
+  setTimeout(aiDoMove,T.AI_MOVE);
+}
+function aiDoMove(){
+  if(G.phase==='over'||G.turn!==1)return;G.phase='move';
+  const best=findBestSwap();if(!best){nextTurn();return;}
+  const{r1,c1,r2,c2}=best;const e=cellEl(r1,c1);if(e)e.classList.add('sel');
+  setTimeout(()=>{if(e)e.classList.remove('sel');swapCells(r1,c1,r2,c2);const m=findMatches(G.grid);if(!m.length){swapCells(r1,c1,r2,c2);nextTurn();return;}G.phase='busy';renderGrid();resolveCascadeChain(m,G.players[1],0,false,had5=>{if(G.phase==='over'){showEndOverlay();return;}endMove(had5);});},T.AI_MOVE);
+}
+function findBestSwap(){
+  const ai=G.players[1];let best=null,bs=-1;
+  for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){for(const[nr,nc]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]]){if(nr<0||nr>=NR||nc<0||nc>=NC)continue;if((G.grid[r][c].frozen||G.grid[nr][nc].frozen)&&!ai.def.canMoveFrozen)continue;swapCells(r,c,nr,nc);const m=findMatches(G.grid);const s=scoreSwap(m,ai);swapCells(r,c,nr,nc);if(s>bs){bs=s;best={r1:r,c1:c,r2:nr,c2:nc};}}}
+  return best;
+}
+function scoreSwap(m,ai){if(!m.length)return -1;let s=0;m.forEach(match=>{const gid=GEMS[G.grid[match[0].r][match[0].c].gem]?.id;s+=match.length*3;if(gid&&ai.def.specs.includes(gid))s+=5;if(match.length>=5)s+=14;else if(match.length>=4)s+=4;});return s+m.length*2;}
+function dmg(target,n){const prev=target.hp;target.hp=Math.max(0,target.hp-n);log('dmg','💥 '+target.name+' subit '+n+' dégâts (PV: '+prev+' → '+target.hp+')');notify('notif-dmg','−'+n+' PV',50);if(target.hp<=0)G.phase='over';}
+function heal(target,n){const prev=target.hp;target.hp=Math.min(target.maxHp,target.hp+n);log('heal','💚 '+target.name+' récupère '+n+' PV ('+prev+' → '+target.hp+')');}
+function destroySpecGems(def,count){const specs=def.def.specs,cells=[];for(let r=0;r<NR;r++)for(let c=0;c<NC;c++)if(specs.includes(GEMS[G.grid[r][c].gem]?.id))cells.push({r,c});shuffle(cells).slice(0,count).forEach(({r,c})=>{G.grid[r][c]={gem:-1,frozen:false};});log('spell','🔥 '+Math.min(count,cells.length)+' gemmes de spé de '+def.name+' détruites');applyGravity(G.grid);fillGrid(G.grid);}
+function freezeRandom(count){const cells=[];for(let r=0;r<NR;r++)for(let c=0;c<NC;c++)if(!G.grid[r][c].frozen)cells.push({r,c});shuffle(cells).slice(0,count).forEach(({r,c})=>{G.grid[r][c].frozen=true;});log('freeze','❄ '+count+' gemmes gelées');}
+function convertToBlack(count){const bi=GEMS.findIndex(g=>g.id==='black'),cells=[];for(let r=0;r<NR;r++)for(let c=0;c<NC;c++)if(GEMS[G.grid[r][c].gem]?.id!=='black'&&!G.grid[r][c].frozen)cells.push({r,c});shuffle(cells).slice(0,count).forEach(({r,c})=>{G.grid[r][c].gem=bi;});log('spell','🌑 '+count+' gemmes → Nécro');}
+function findMatches(grid){
+  const used=new Set(),res=[];
+  function add(m){const k=m.map(p=>p.r+','+p.c).sort().join('|');if(!used.has(k)){used.add(k);res.push(m);}}
+  for(let r=0;r<NR;r++)for(let c=0;c<NC-2;c++){const g=grid[r][c].gem;if(g<0)continue;if(grid[r][c+1].gem===g&&grid[r][c+2].gem===g){let m=[],cc=c;while(cc<NC&&grid[r][cc].gem===g)m.push({r,c:cc++});add(m);}}
+  for(let c=0;c<NC;c++)for(let r=0;r<NR-2;r++){const g=grid[r][c].gem;if(g<0)continue;if(grid[r+1][c].gem===g&&grid[r+2][c].gem===g){let m=[],rr=r;while(rr<NR&&grid[rr][c].gem===g)m.push({r:rr++,c});add(m);}}
+  const merged=[],vis=new Set();
+  res.forEach(m=>{const gt=grid[m[0].r][m[0].c].gem;const group=new Set(m.map(p=>p.r+','+p.c));const q=[...m];while(q.length){const{r,c}=q.shift();for(const[nr,nc]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]]){if(nr<0||nr>=NR||nc<0||nc>=NC)continue;const k=nr+','+nc;if(group.has(k))continue;if(grid[nr][nc].gem===gt){group.add(k);q.push({r:nr,c:nc});}}}const cells=[...group].map(k=>{const[rr,cc]=k.split(',').map(Number);return{r:rr,c:cc};});const mk=cells.map(p=>p.r+','+p.c).sort().join('|');if(!vis.has(mk)){vis.add(mk);merged.push(cells);}});
+  return merged;
+}
+function swapCells(r1,c1,r2,c2){const t=G.grid[r1][c1];G.grid[r1][c1]=G.grid[r2][c2];G.grid[r2][c2]=t;}
+function applyGravity(grid){for(let c=0;c<NC;c++){let e=NR-1;for(let r=NR-1;r>=0;r--)if(grid[r][c].gem>=0){grid[e][c]={...grid[r][c]};if(e!==r)grid[r][c]={gem:-1,frozen:false};e--;}for(let r=e;r>=0;r--)grid[r][c]={gem:-1,frozen:false};}}
+function fillGrid(grid){for(let c=0;c<NC;c++)for(let r=0;r<NR;r++)if(grid[r][c].gem<0)grid[r][c].gem=safeGem(grid,r,c);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function render(){renderGrid();renderPanel(0);renderPanel(1);renderLog();}
+function renderGrid(){
+  const el=document.getElementById('grid');el.innerHTML='';const att=G.players[G.turn];
+  for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const cell=G.grid[r][c];const gd=GEMS[cell.gem>=0?cell.gem:0];const fb=cell.frozen&&!att.def.canMoveFrozen;const d=document.createElement('div');d.className='cell'+(cell.frozen?' fz':'');d.style.background=cell.gem<0?'#080510':gd.bg;d.style.borderColor=cell.frozen?'#80c8ff':gd.brd;d.style.color=gd.col;d.textContent=cell.gem<0?'':gd.name;d.dataset.r=r;d.dataset.c=c;if(G.sel&&G.sel.r===r&&G.sel.c===c)d.classList.add('sel');if(!fb)d.addEventListener('click',()=>onCellClick(r,c));el.appendChild(d);}
+}
+function renderPanel(pi){
+  const p=G.players[pi];const el=document.getElementById('pan'+pi);const isActive=G.turn===pi&&G.phase!=='over';el.className='panel'+(isActive?' active':'');const hpPct=Math.max(0,p.hp/p.maxHp*100),mpPct=Math.max(0,p.mana/p.maxMana*100);const human=G.mode==='pvp'||pi===0;const canSpell=isActive&&human&&!G.spellDone&&(G.phase==='free'||G.phase==='move');
+  const sh=p.def.spells.map((sp,si)=>{const ok=canSpell&&p.mana>=sp.cost;return`<button class="sp${sp.ultimate?' ult':''}" ${ok?'':'disabled'} onclick="onSpellClick(${si})">${sp.icon} ${sp.name}<span class="sc">${sp.cost} mana${sp.ultimate?' · ULTIME':''}</span></button>`;}).join('');
+  let badge='';if(isActive){if(G.phase==='free')badge=`<div class="ph ph-free">✦ Sort ou association</div>`;else if(G.phase==='move')badge=`<div class="ph ph-move">◆ Association</div>`;else badge=`<div class="ph ph-busy">… Résolution</div>`;}
+  el.innerHTML=`<div class="pn">${p.name}</div><div class="pc">${p.def.icon} ${p.def.name}</div><div class="bl"><span>PV</span><span>${Math.max(0,p.hp)}/${p.maxHp}</span></div><div class="bw"><div class="bf hf" style="width:${hpPct}%"></div></div><div class="bl"><span>Mana</span><span>${Math.floor(p.mana)}/${p.maxMana}</span></div><div class="bw"><div class="bf mf" style="width:${mpPct}%"></div></div><div class="sl">Sorts</div>${sh}${p.skipNext?'<div style="font-size:8px;color:#70b0ff;text-align:center;margin-top:3px;">⏸ Tour sauté</div>':''}${badge}`;
+}
+function setSt(t){document.getElementById('st').textContent=t;}
+function setSb(t){document.getElementById('sb').textContent=t;}
+function cellEl(r,c){return document.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);}
+function notify(cls,text,delay){setTimeout(()=>{const gw=document.querySelector('.grid-wrap');if(!gw)return;const d=document.createElement('div');d.className='notif '+cls;d.textContent=text;gw.appendChild(d);setTimeout(()=>d.remove(),1900);},delay);}
+function showEndOverlay(){if(G.phase!=='over')return;const w=G.players.find(p=>p.hp>0)||G.players[0];log('win','🏆 '+w.name+' remporte la partie !');document.getElementById('end-title').textContent=w.name+' gagne !';document.getElementById('end-overlay').classList.add('show');}
+function hideEndOverlay(){document.getElementById('end-overlay').classList.remove('show');}
+</script></body></html>
