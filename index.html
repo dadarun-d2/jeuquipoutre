@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><title>Jeu de Dao qui Poutre — Beta v1.0</title><style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height:100vh;}
+body{background:#3a4a5a;font-family:'Crimson Pro',serif;color:#e8eeff;min-height:100vh;}
 
 /* ── FIRE TITLE ── */
 .fire-title{font-family:'Cinzel',serif;font-weight:900;text-align:center;letter-spacing:2px;background:linear-gradient(180deg,#fff8c0 0%,#ffcc00 20%,#ff8800 50%,#cc2200 80%,#660000 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 6px #ff6600) drop-shadow(0 0 14px #ff3300);animation:fireflicker 1.8s ease-in-out infinite alternate;}
@@ -32,7 +32,7 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .screen.active{display:flex;}
 
 /* ── MAIN MENU ── */
-#s-menu{background:radial-gradient(ellipse at 50% 0%,#1a0530 0%,#06040d 60%);}
+#s-menu{background:radial-gradient(ellipse at 50% 0%,#2e3a52 0%,#2a3848 60%);}
 .menu-btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
 .mcard{background:#2a1560;border:2px solid #9050e0;border-radius:12px;padding:14px 20px;cursor:pointer;text-align:center;transition:all .18s;min-width:120px;}
 .mcard:hover,.mcard.on{border-color:#e0c0ff;background:#3a2080;box-shadow:0 0 14px #a060f060;}
@@ -51,7 +51,7 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .pip{width:10px;height:10px;border-radius:50%;display:inline-block;}
 
 /* ── CAMPAIGN MAP ── */
-#s-map{background:radial-gradient(ellipse at 50% 0%,#0a0520 0%,#06040d 60%);}
+#s-map{background:radial-gradient(ellipse at 50% 0%,#283448 0%,#2a3848 60%);}
 .map-title{font-family:'Cinzel',serif;font-size:11px;color:#6040a0;letter-spacing:2px;text-align:center;}
 .map-act{font-family:'Cinzel',serif;font-size:13px;color:#c0a0ff;margin:8px 0 4px;}
 .map-nodes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
@@ -64,23 +64,23 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .currency-bar{font-family:'Cinzel',serif;font-size:12px;color:#ffd700;text-align:center;}
 
 /* ── NARRATIVE ── */
-#s-narrative{background:#06040d;justify-content:center;}
-.narr-box{max-width:560px;width:100%;background:#0e0918;border:1px solid #2a1a50;border-radius:14px;padding:28px 32px;}
+#s-narrative{background:#2a3848;justify-content:center;}
+.narr-box{max-width:560px;width:100%;background:#1e2c3e;border:1px solid #3a4a70;border-radius:14px;padding:28px 32px;}
 .narr-loc{font-family:'Cinzel',serif;font-size:10px;color:#6040a0;letter-spacing:3px;margin-bottom:14px;text-align:center;}
 .narr-text{font-size:15px;color:#c8b8e8;line-height:1.9;font-style:italic;min-height:100px;}
-.narr-enemy{margin-top:14px;background:#0a0612;border:1px solid #2a1040;border-radius:8px;padding:10px 14px;text-align:center;}
+.narr-enemy{margin-top:14px;background:#182436;border:1px solid #344060;border-radius:8px;padding:10px 14px;text-align:center;}
 .narr-enemy-name{font-family:'Cinzel',serif;font-size:13px;color:#c060d0;margin-bottom:3px;}
 .narr-enemy-desc{font-size:11px;color:#8060a0;font-style:italic;}
 .narr-continue{margin-top:18px;text-align:center;}
 
 /* ── EVENT ── */
-#s-event{background:#06040d;justify-content:center;}
-.event-box{max-width:520px;width:100%;background:#0e0918;border:1px solid #2a1a50;border-radius:14px;padding:24px 28px;}
+#s-event{background:#2a3848;justify-content:center;}
+.event-box{max-width:520px;width:100%;background:#1e2c3e;border:1px solid #3a4a70;border-radius:14px;padding:24px 28px;}
 .event-title{font-family:'Cinzel',serif;font-size:16px;color:#e0c0ff;text-align:center;margin-bottom:6px;}
 .event-loc{font-size:9px;color:#5040a0;letter-spacing:2px;text-align:center;margin-bottom:14px;font-family:'Cinzel',serif;}
 .event-text{font-size:13px;color:#c0b0e0;line-height:1.8;font-style:italic;margin-bottom:18px;}
 .event-choices{display:flex;flex-direction:column;gap:10px;}
-.event-choice{background:#12091e;border:1px solid #3a1870;border-radius:8px;padding:12px 14px;cursor:pointer;transition:all .15s;}
+.event-choice{background:#12091e;border:1px solid #3a4878;border-radius:8px;padding:12px 14px;cursor:pointer;transition:all .15s;}
 .event-choice:hover{background:#1e1040;border-color:#8040d0;}
 .event-choice-title{font-family:'Cinzel',serif;font-size:11px;color:#e0c0ff;margin-bottom:3px;}
 .event-choice-effect{font-size:10px;color:#8060a0;}
@@ -88,7 +88,7 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .event-choice-dis{color:#d05050;font-size:9px;}
 
 /* ── REWARD ── */
-#s-reward{background:radial-gradient(ellipse at 50% 100%,#1a0820 0%,#06040d 60%);justify-content:center;}
+#s-reward{background:radial-gradient(ellipse at 50% 100%,#2a3850 0%,#2a3848 60%);justify-content:center;}
 .reward-title{font-family:'Cinzel',serif;font-size:18px;color:#ffd700;text-align:center;}
 .reward-sub{font-size:11px;color:#8060a0;text-align:center;margin-bottom:16px;}
 .reward-cards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
@@ -106,12 +106,12 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .rc-desc{font-size:8px;color:#9070b0;line-height:1.4;}
 
 /* ── SHOP ── */
-#s-shop{background:#06040d;justify-content:center;}
-.shop-box{max-width:480px;width:100%;background:#0e0918;border:1px solid #2a1a50;border-radius:14px;padding:22px 24px;}
+#s-shop{background:#2a3848;justify-content:center;}
+.shop-box{max-width:480px;width:100%;background:#1e2c3e;border:1px solid #3a4a70;border-radius:14px;padding:22px 24px;}
 .shop-title{font-family:'Cinzel',serif;font-size:16px;color:#f0d8ff;text-align:center;margin-bottom:4px;}
 .shop-currency{font-family:'Cinzel',serif;font-size:12px;color:#ffd700;text-align:center;margin-bottom:14px;}
 .shop-items{display:flex;flex-direction:column;gap:8px;}
-.shop-item{display:flex;align-items:center;justify-content:space-between;background:#12091e;border:1px solid #3a1870;border-radius:8px;padding:10px 12px;}
+.shop-item{display:flex;align-items:center;justify-content:space-between;background:#12091e;border:1px solid #3a4878;border-radius:8px;padding:10px 12px;}
 .shop-item-left{display:flex;align-items:center;gap:10px;}
 .shop-item-icon{font-size:20px;}
 .shop-item-name{font-family:'Cinzel',serif;font-size:10px;color:#e0c0ff;}
@@ -122,20 +122,20 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .shop-buy-btn:disabled{opacity:.3;cursor:not-allowed;}
 
 /* ── SAVE CODE ── */
-.save-wrap{background:#0e0918;border:1px solid #2a1a50;border-radius:10px;padding:14px 18px;text-align:center;max-width:400px;width:100%;}
+.save-wrap{background:#1e2c3e;border:1px solid #3a4a70;border-radius:10px;padding:14px 18px;text-align:center;max-width:400px;width:100%;}
 .save-label{font-family:'Cinzel',serif;font-size:9px;color:#6040a0;letter-spacing:2px;margin-bottom:6px;}
-.save-code{font-family:'Cinzel',serif;font-size:18px;letter-spacing:5px;color:#ffd700;}
+.save-code{font-family:'Cinzel',serif;font-size:26px;letter-spacing:4px;color:#ffd700;text-align:center;word-break:break-all;cursor:pointer;user-select:all;}
 .save-note{font-size:9px;color:#5040a0;font-style:italic;margin-top:4px;}
 .code-input{font-family:'Cinzel',serif;font-size:15px;letter-spacing:3px;text-align:center;background:#12091e;border:2px solid #5028a0;border-radius:10px;color:#e0c0ff;padding:8px 14px;width:100%;}
 
 /* ── GAME ── */
-#s-game{background:#06040d;padding:6px 4px;justify-content:flex-start;min-height:auto;}
+#s-game{background:#2a3848;padding:6px 4px;justify-content:flex-start;min-height:auto;}
 .gtop{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:6px;}
 .arena{display:flex;gap:6px;align-items:flex-start;justify-content:center;flex-wrap:wrap;}
-.panel{width:152px;background:#140e28;border-radius:10px;border:2px solid #4a2880;padding:8px 7px;flex-shrink:0;transition:border-color .2s,box-shadow .2s,background .2s;}
+.panel{width:152px;background:#1a2840;border-radius:10px;border:2px solid #4a5888;padding:8px 7px;flex-shrink:0;transition:border-color .2s,box-shadow .2s,background .2s;}
 .panel.active{border-color:#b060f0;box-shadow:0 0 0 3px #5020a0;}
 .panel.hit{animation:hit-flash 0.7s ease-out;}
-@keyframes hit-flash{0%{background:#4a0808;box-shadow:0 0 22px 10px #ff200090;}40%{background:#1a0d1d;}100%{background:#140e28;box-shadow:none;}}
+@keyframes hit-flash{0%{background:#4a0808;box-shadow:0 0 22px 10px #ff200090;}40%{background:#2a2840;}100%{background:#1a2840;box-shadow:none;}}
 .pn{font-family:'Cinzel',serif;font-size:10px;color:#f0d8ff;text-align:center;font-weight:700;}
 .pc{font-size:8px;color:#9070c0;text-align:center;margin-bottom:4px;}
 .bl{font-size:8px;color:#a090c0;display:flex;justify-content:space-between;margin-bottom:1px;}
@@ -169,22 +169,22 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .st{text-align:center;font-size:10px;color:#d0a0ff;min-height:14px;margin-bottom:1px;font-family:'Cinzel',serif;letter-spacing:.4px;}
 .sb{text-align:center;font-size:9px;color:#7050a0;min-height:11px;margin-bottom:3px;}
 .grid-wrap{position:relative;}
-.grid{display:grid;grid-template-columns:repeat(8,40px);gap:2px;background:#0d0b1d;padding:5px;border-radius:10px;border:1px solid #251840;}
-.cell{width:40px;height:40px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600;font-family:'Cinzel',serif;cursor:pointer;border:1.5px solid transparent;position:relative;user-select:none;transition:transform .2s;}
-.cell:hover:not(.fz){transform:scale(1.08);}
+.grid{display:grid;grid-template-columns:repeat(8,40px);gap:2px;background:#182030;padding:5px;border-radius:10px;border:1px solid #304060;}
+.cell{width:40px;height:40px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;font-family:'Cinzel',serif;cursor:pointer;border:2px solid transparent;position:relative;user-select:none;transition:transform .2s;text-shadow:0 1px 3px rgba(0,0,0,.9);}
+.cell:hover:not(.fz){transform:scale(1.1);filter:brightness(1.2);}
 .cell.sel{border-color:#fff!important;box-shadow:0 0 0 2px #b040e0;transform:scale(1.08);}
-/* frozen */
-.cell.fz{cursor:not-allowed;border-color:#80c8ff!important;animation:ice-pulse 1.6s ease-in-out infinite alternate;}
-@keyframes ice-pulse{from{box-shadow:0 0 6px 2px #80c8ff60,inset 0 0 6px #c0eaff30;}to{box-shadow:0 0 14px 5px #b0e4ffa0,inset 0 0 12px #e0f6ff60;}}
-.cell.fz::after{content:'❄';position:absolute;font-size:12px;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.85;}
-/* electrified */
-.cell.elec{border-color:#d0a018!important;animation:elec-pulse 0.8s ease-in-out infinite alternate;}
-@keyframes elec-pulse{from{box-shadow:0 0 4px 2px #d0a01860;}to{box-shadow:0 0 10px 4px #ffe040a0;}}
-.cell.elec::after{content:'⚡';position:absolute;font-size:10px;top:2px;right:2px;pointer-events:none;opacity:.9;}
-/* corrupted */
-.cell.corr{border-color:#8830a0!important;animation:corr-pulse 1.2s ease-in-out infinite alternate;}
-@keyframes corr-pulse{from{box-shadow:0 0 4px 2px #88309060;}to{box-shadow:0 0 10px 4px #cc50e0a0;}}
-.cell.corr::after{content:'🩸';position:absolute;font-size:9px;top:2px;right:2px;pointer-events:none;opacity:.9;}
+/* frozen — halo bleu, bordure originale conservée */
+.cell.fz{cursor:not-allowed;animation:ice-pulse 1.6s ease-in-out infinite alternate;}
+@keyframes ice-pulse{from{box-shadow:0 0 6px 3px #80c8ffaa,inset 0 0 8px #c0eaff40;}to{box-shadow:0 0 16px 6px #b0e4ffe0,inset 0 0 14px #e0f6ff60;}}
+.cell.fz::after{content:'❄';position:absolute;font-size:10px;top:2px;right:2px;pointer-events:none;opacity:.9;}
+/* electrified — halo jaune, bordure originale conservée */
+.cell.elec{animation:elec-pulse 0.7s ease-in-out infinite alternate;}
+@keyframes elec-pulse{from{box-shadow:0 0 4px 2px #ffd040aa;}to{box-shadow:0 0 12px 5px #ffe040ee;}}
+.cell.elec::after{content:'⚡';position:absolute;font-size:10px;top:2px;right:2px;pointer-events:none;opacity:.95;}
+/* corrupted — halo violet, bordure originale conservée */
+.cell.corr{animation:corr-pulse 1.1s ease-in-out infinite alternate;}
+@keyframes corr-pulse{from{box-shadow:0 0 4px 2px #cc50e0aa;}to{box-shadow:0 0 12px 5px #ee70ffee;}}
+.cell.corr::after{content:'🩸';position:absolute;font-size:9px;top:2px;right:2px;pointer-events:none;opacity:.95;}
 /* hint */
 .cell.hint{animation:hint-breathe 1.2s ease-in-out infinite alternate;}
 @keyframes hint-breathe{from{box-shadow:0 0 4px 2px #ff80c060;border-color:#ff80c080!important;}to{box-shadow:0 0 16px 7px #ff80c0d0;border-color:#ff80c0!important;}}
@@ -204,8 +204,8 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .end-overlay p{font-size:11px;color:#9070b0;text-align:center;font-style:italic;max-width:220px;}
 .log-area{display:flex;gap:5px;align-items:stretch;margin-top:5px;width:338px;}
 .log-nav-col{display:flex;flex-direction:column;gap:4px;justify-content:center;}
-.log-wrap{flex:1;background:#0d0818;border:2px solid #3a2060;border-radius:8px;overflow:hidden;}
-.log-header{display:flex;align-items:center;justify-content:space-between;padding:3px 7px;border-bottom:1px solid #2a1840;background:#150a28;}
+.log-wrap{flex:1;background:#182030;border:2px solid #3a5070;border-radius:8px;overflow:hidden;}
+.log-header{display:flex;align-items:center;justify-content:space-between;padding:3px 7px;border-bottom:1px solid #2a4060;background:#1a2a40;}
 .log-title{font-family:'Cinzel',serif;font-size:8px;color:#b090d0;letter-spacing:1px;}
 .log-pos{font-size:7px;color:#6040a0;}
 .log-body{padding:4px 7px;height:80px;overflow:hidden;}
@@ -217,7 +217,7 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .log-line.status{color:#c0a060;}.log-line.poison{color:#80e060;}
 
 /* ── END RUN ── */
-#s-endrun{background:radial-gradient(ellipse at 50% 50%,#1a0520 0%,#06040d 60%);justify-content:center;}
+#s-endrun{background:radial-gradient(ellipse at 50% 50%,#283448 0%,#2a3848 60%);justify-content:center;}
 
 /* ── RULES PANEL ── */
 #rules-panel{display:none;position:fixed;inset:0;background:rgba(4,2,14,.97);z-index:200;overflow-y:auto;padding:20px 16px;}
@@ -231,12 +231,12 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 .gem-tag{font-size:10px;padding:2px 8px;border-radius:10px;font-family:'Cinzel',serif;}
 
 /* ── SORT CHOOSE SCREEN ── */
-#s-sortchoose{background:#06040d;justify-content:center;}
-.sortchoose-box{max-width:520px;width:100%;background:#0e0918;border:1px solid #2a1a50;border-radius:14px;padding:22px 24px;}
+#s-sortchoose{background:#2a3848;justify-content:center;}
+.sortchoose-box{max-width:520px;width:100%;background:#1e2c3e;border:1px solid #3a4a70;border-radius:14px;padding:22px 24px;}
 .sortchoose-title{font-family:'Cinzel',serif;font-size:15px;color:#e0c0ff;text-align:center;margin-bottom:5px;}
 .sortchoose-sub{font-size:10px;color:#6040a0;text-align:center;margin-bottom:14px;}
 .current-spells{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;}
-.cur-spell{background:#12091e;border:1px solid #3a1870;border-radius:8px;padding:8px 10px;font-size:9px;color:#c0a0e0;text-align:center;min-width:80px;}
+.cur-spell{background:#12091e;border:1px solid #3a4878;border-radius:8px;padding:8px 10px;font-size:9px;color:#c0a0e0;text-align:center;min-width:80px;}
 .cur-spell .cs-name{font-family:'Cinzel',serif;font-size:9px;color:#e0c0ff;display:block;}
 .cur-spell .cs-slot{font-size:7px;color:#6040a0;}
 .new-spells{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
@@ -262,12 +262,12 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
   </ul>
   <h3>Règle des effets — une seule surcouche par gemme. L'effet existant prime.</h3>
   <div class="gem-row">
-    <span class="gem-tag" style="background:#240806;color:#d84020;border:1px solid #801808;">Feu</span>
-    <span class="gem-tag" style="background:#081624;color:#70b8f8;border:1px solid #205888;">Glace</span>
-    <span class="gem-tag" style="background:#201800;color:#d0a018;border:1px solid #786008;">Foudre</span>
-    <span class="gem-tag" style="background:#081808;color:#30a050;border:1px solid #185028;">Magie</span>
-    <span class="gem-tag" style="background:#100618;color:#8850c8;border:1px solid #401870;">Nécro</span>
-    <span class="gem-tag" style="background:#121218;color:#8080a0;border:1px solid #404050;">Physiq.</span>
+    <span class="gem-tag" style="background:#2e0a04;color:#ff6030;border:1px solid #cc2200;">Feu</span>
+    <span class="gem-tag" style="background:#001e28;color:#00eeff;border:1px solid #0099bb;">Glace</span>
+    <span class="gem-tag" style="background:#241a00;color:#ffd020;border:1px solid #c08000;">Foudre</span>
+    <span class="gem-tag" style="background:#041a0c;color:#40e070;border:1px solid #1a8840;">Magie</span>
+    <span class="gem-tag" style="background:#180828;color:#cc80ff;border:1px solid #8830d0;">Nécro</span>
+    <span class="gem-tag" style="background:#1a2030;color:#dde0e8;border:1px solid #7888a8;">Physiq.</span>
   </div>
   <button class="close-rules" onclick="closeRules()">← Fermer</button>
 </div></div>
@@ -286,7 +286,7 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
   <hr style="width:100%;max-width:380px;border:none;border-top:1px solid #2a1a50;">
   <button class="gbtn" onclick="toggleContinueUI()">↩ Continuer une partie</button>
   <div id="continue-ui" style="display:none;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:360px;">
-    <input class="code-input" id="code-input" maxlength="40" placeholder="V10-XXXXXXXXXX" oninput="this.value=this.value.toUpperCase()">
+    <input class="code-input" id="code-input" maxlength="16" placeholder="JXXXXXXXXXXXXXXX" oninput="this.value=this.value.toUpperCase()">
     <button class="gbtn gold" onclick="loadCode()">Charger</button>
     <div id="code-err" style="font-size:10px;color:#ff6060;display:none;">Code invalide.</div>
   </div>
@@ -438,7 +438,7 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 </div>
 
 <!-- TOOLTIP SORT -->
-<div id="spell-tooltip" style="display:none;position:fixed;z-index:500;pointer-events:none;max-width:220px;background:#0e0918;border:1.5px solid #6030c0;border-radius:10px;padding:10px 13px;box-shadow:0 4px 20px #00000080;">
+<div id="spell-tooltip" style="display:none;position:fixed;z-index:500;pointer-events:none;max-width:220px;background:#1e2c3e;border:1.5px solid #6030c0;border-radius:10px;padding:10px 13px;box-shadow:0 4px 20px #00000080;">
   <div id="stt-name" style="font-family:'Cinzel',serif;font-size:11px;color:#e0c0ff;margin-bottom:4px;"></div>
   <div id="stt-cost" style="font-size:10px;color:#a080d0;margin-bottom:3px;"></div>
   <div id="stt-dmg" style="font-size:10px;color:#ff9060;margin-bottom:4px;"></div>
@@ -453,24 +453,24 @@ body{background:#07050e;font-family:'Crimson Pro',serif;color:#ddd0ff;min-height
 //  TIMINGS
 // ══════════════════════════════════════════════════════════════════
 const T={
-  MATCH_ANIM:700,CASCADE_GAP:1000,
-  AI_THINK:1200,AI_PRE_MOVE:1000,AI_MOVE:800,
-  SKIP_PAUSE:1600,DESINTE_CASCADE:700,
-  HINT_DELAY:5000,SHUFFLE_ANIM:700,
-  COMBO_FADE:1500,LIGHTNING_STEP:120,
-  END_OF_TURN:1800,NARR_SPEED:28,
+  MATCH_ANIM:500,CASCADE_GAP:750,
+  AI_THINK:900,AI_PRE_MOVE:800,AI_MOVE:600,
+  SKIP_PAUSE:1200,DESINTE_CASCADE:500,
+  HINT_DELAY:5000,SHUFFLE_ANIM:500,
+  COMBO_FADE:1400,LIGHTNING_STEP:90,
+  END_OF_TURN:1400,NARR_SPEED:28,
 };
 
 // ══════════════════════════════════════════════════════════════════
 //  GEM DATA
 // ══════════════════════════════════════════════════════════════════
 const GEMS=[
-  {id:'red',   name:'Feu',    col:'#d84020',bg:'#240806',brd:'#801808'},
-  {id:'white', name:'Glace',  col:'#70b8f8',bg:'#081624',brd:'#205888'},
-  {id:'yellow',name:'Foudre', col:'#d0a018',bg:'#201800',brd:'#786008'},
-  {id:'green', name:'Magie',  col:'#30a050',bg:'#081808',brd:'#185028'},
-  {id:'black', name:'Nécro',  col:'#8850c8',bg:'#100618',brd:'#401870'},
-  {id:'gray',  name:'Physiq.',col:'#8080a0',bg:'#121218',brd:'#404050'},
+  {id:'red',   name:'Feu',    col:'#ff6030',bg:'#2e0a04',brd:'#cc2200'},
+  {id:'white', name:'Glace',  col:'#00eeff',bg:'#001e28',brd:'#0099bb'},
+  {id:'yellow',name:'Foudre', col:'#ffd020',bg:'#241a00',brd:'#c08000'},
+  {id:'green', name:'Magie',  col:'#40e070',bg:'#041a0c',brd:'#1a8840'},
+  {id:'black', name:'Nécro',  col:'#cc80ff',bg:'#180828',brd:'#8830d0'},
+  {id:'gray',  name:'Physiq.',col:'#dde0e8',bg:'#1a2030',brd:'#7888a8'},
 ];
 const NG=GEMS.length,NR=9,NC=8;
 const CELL_SIZE=42,CELL_PAD=5;
@@ -507,8 +507,8 @@ const SPELL_DB={
     desc:'45 dmg · détruit 4 blocs 3×3',
     apply(a,d,G){dmg(d,45);}},
   superbolt:{id:'superbolt',name:'Superbolt',icon:'⚡',cost:70,dmg:50,type:'lightning',level:'ultimate',classKey:'elem',
-    desc:'50 dmg · gemmes foudre +2m/gemme les 2 prochains tours joueur',
-    apply(a,d,G){dmg(d,50);a.superboltTurns=2;log('status','⚡ Superbolt actif — 2 tours');}},
+    desc:'50 dmg · électrise 5 gemmes + gemmes foudre +2m/gemme les 2 prochains tours joueur',
+    apply(a,d,G){dmg(d,50);electrifyRandom(5,G);a.superboltTurns=2;log('status','⚡ Superbolt actif — gemmes foudre boostées 2 tours');}},
   zero_absolu:{id:'zero_absolu',name:'Zéro Absolu',icon:'🌬',cost:82,dmg:60,type:'ice',level:'ultimate',classKey:'elem',
     desc:'60 dmg · gèle 8 gemmes de spé · bouclier dynamique',
     apply(a,d,G){dmg(d,60);freezeSpecGems(d,8,G);a.shieldActive=true;log('status','🌬 Bouclier de glace actif');}},
@@ -851,8 +851,8 @@ function buildRewardPool(classKey,isBoss){
   // Advanced spells for this class
   const cls=CLASSES[classKey];
   cls.advancedPool.forEach(sid=>{pool.push({type:'spell',spell:SPELL_DB[sid],rarity:'rare'});});
-  // Common spells
-  ['eclair_vide','mur_os'].forEach(sid=>{pool.push({type:'spell',spell:SPELL_DB[sid],rarity:'rare'});});
+  // Common spells — Éclair du Vide only
+  ['eclair_vide'].forEach(sid=>{pool.push({type:'spell',spell:SPELL_DB[sid],rarity:'rare'});});
   // Items
   ['anneau_cendres','cape_ombres','tome_ombres','gemme_maudite'].forEach(id=>{pool.push({type:'item',item:ITEMS_DB[id],rarity:'common'});});
   ['pierre_sang','cristal_mana','marque_predateur','coeur_pierre'].forEach(id=>{pool.push({type:'item',item:ITEMS_DB[id],rarity:'rare'});});
@@ -1162,8 +1162,10 @@ function launchCombat(node){
   p.items.forEach(it=>{if(it.effect?.onceRevive)it.effect._reviveUsed=false;});
 
   _gameMode='campaign';
-  // Musique : boss ou combat normal
-  const track=enemy.isBoss?'boss':'combat';
+  // Déterminer l'acte courant pour la musique
+  const actData=MAP_STRUCTURE.find(a=>a.nodes.includes(node));
+  const act=actData?actData.act:1;
+  const track=enemy.isBoss?'boss':'combat'+act;
   initBattle(p,ep,track);
 }
 
@@ -1234,9 +1236,19 @@ function showReward(){
 
 function genSaveCode(){
   const code=encodeState(CAMP);
-  document.getElementById('save-code-val').textContent=code;
+  const el=document.getElementById('save-code-val');
+  el.textContent=code;
+  el.title='Cliquer pour copier';
+  el.onclick=()=>{
+    navigator.clipboard?.writeText(code).then(()=>{
+      el.style.color='#80ff80';
+      el.textContent=code+' ✓';
+      setTimeout(()=>{el.style.color='#ffd700';el.textContent=code;},1500);
+    }).catch(()=>{});
+  };
   document.getElementById('save-wrap').style.display='block';
   document.getElementById('btn-gen-save').style.display='none';
+  document.getElementById('save-note').textContent='Notez ce code (cliquez pour copier) — '+code.length+' caractères';
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -1371,37 +1383,182 @@ function endCampaignVictory(){
 // ══════════════════════════════════════════════════════════════════
 //  SAVE / LOAD
 // ══════════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════
+//  SAUVEGARDE COMPACTE — format binaire ~12 caractères
+//  Préfixe "J" + 9 chars base64 custom = 10 chars total
+//
+//  Bits encodés (50 bits) :
+//  [0-2]   acte (1-5, 3 bits)
+//  [3]     classe (0=elem, 1=necro)
+//  [4-10]  PV actuels /2 arrondi inf (7 bits, max 127→254 PV)
+//  [11-14] PV max bonus vs base (/4, 4 bits, max 60)
+//  [15-24] monnaie /4 arrondi inf (10 bits, max 4095)
+//  [25-28] sort 0 index dans pool classe (4 bits)
+//  [29-32] sort 1 index
+//  [33-36] sort 2 index
+//  [37-38] ultime index dans ultimatePool (2 bits) + 1 bit none
+//  [39]    ultime présent (1 bit)
+//  [40-52] items bitmask (13 items, 13 bits)
+//  [53-54] potion (0=none, 1=sang, 2=majeure)
+//  Total : 55 bits → 10 chars base64 (6 bits/char)
+// ══════════════════════════════════════════════════════════════════
+
+// Table des sorts par classe (index → id)
+const SPELL_ENCODE={
+  elem:['trait_feu','trait_foudre','trait_glace','blizzard','boule_feu','foudre_avancee','eclair_vide'],
+  necro:['toucher_necro','toucher_vampirique','puit_energie','delabre_mental','rayon_maladie','aspirer_vivant','eclair_vide'],
+};
+const ULT_ENCODE={
+  elem:['desintegration','superbolt','zero_absolu'],
+  necro:['reveiller_morts','aube_liche','absorption_energie'],
+};
+const ITEM_ENCODE=['anneau_cendres','cape_ombres','tome_ombres','gemme_maudite','pierre_sang','cristal_mana','marque_predateur','coeur_pierre','phylactere','elan','grimoire_fragmente','ame_liee','cristal_noir'];
+const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+function bitsToStr(bits){
+  // Pad to multiple of 6
+  while(bits.length%6!==0)bits.push(0);
+  let s='';
+  for(let i=0;i<bits.length;i+=6){
+    const v=bits[i]*32+bits[i+1]*16+bits[i+2]*8+bits[i+3]*4+bits[i+4]*2+bits[i+5];
+    s+=B64[v];
+  }
+  return s;
+}
+function strToBits(s){
+  const bits=[];
+  for(const c of s){
+    const v=B64.indexOf(c);if(v<0)return null;
+    for(let b=5;b>=0;b--)bits.push((v>>b)&1);
+  }
+  return bits;
+}
+function readBits(bits,pos,n){
+  let v=0;for(let i=0;i<n;i++)v=(v<<1)|(bits[pos+i]||0);return v;
+}
+function writeBits(bits,v,n){for(let i=n-1;i>=0;i--)bits.push((v>>i)&1);}
+
+// Delta signé 4 bits : ±7, encodé décalé de +7 (0=−7, 7=0, 14=+7)
+function encDelta(v){return Math.min(14,Math.max(0,Math.round(v)+7));}
+function decDelta(v){return v-7;}
+
 function encodeState(camp){
   const p=camp.player;
-  const data={
-    v:1,nodeIdx:camp.nodeIdx,classKey:camp.classKey,
-    hp:p.hp,maxHp:p.maxHp,mana:p.mana,maxMana:p.maxMana,
-    currency:p.currency||0,
-    spells:p.spells.map(s=>({id:s.id,cost:s.cost,dmg:s.dmg})),
-    ult:p.ultimateSpell?{id:p.ultimateSpell.id,cost:p.ultimateSpell.cost}:null,
-    items:p.items.map(i=>i.id),
-    potion:p.potion?{name:p.potion.name,icon:p.potion.icon,healAmt:p.potion.healAmt}:null,
-  };
-  return 'V10-'+btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/=/g,'');
+  const cls=p.classKey;
+  const act=MAP_STRUCTURE.find(a=>a.nodes.some(n=>ALL_NODES.indexOf(n)>=camp.nodeIdx))?.act||5;
+  const spellPool=SPELL_ENCODE[cls];
+  const ultPool=ULT_ENCODE[cls];
+  const baseMaxHp=CLASSES[cls].maxHp;
+
+  const bits=[];
+  writeBits(bits,Math.min(act-1,4),3);
+  writeBits(bits,cls==='elem'?0:1,1);
+  writeBits(bits,Math.min(Math.floor(p.hp/2),127),7);
+  writeBits(bits,Math.min(Math.floor((p.maxHp-baseMaxHp)/4),15),4);
+  writeBits(bits,Math.min(Math.floor((p.currency||0)/4),1023),10);
+
+  // 3 sorts : index (4b) + delta cost (4b) + delta dmg (4b) = 12b chacun
+  for(let i=0;i<3;i++){
+    const sp=p.spells[i];
+    const idx=sp?Math.max(0,spellPool.indexOf(sp.id)):0;
+    writeBits(bits,idx<0?0:idx,4);
+    if(sp&&SPELL_DB[sp.id]){
+      const base=SPELL_DB[sp.id];
+      writeBits(bits,encDelta(sp.cost-base.cost),4);
+      writeBits(bits,encDelta(sp.dmg-base.dmg),4);
+    }else{writeBits(bits,encDelta(0),4);writeBits(bits,encDelta(0),4);}
+  }
+
+  // Ultime : présent (1b) + index (2b) + delta cost (4b) + delta dmg (4b) = 11b
+  const ultIdx=p.ultimateSpell?ultPool.indexOf(p.ultimateSpell.id):-1;
+  writeBits(bits,ultIdx>=0?1:0,1);
+  writeBits(bits,Math.max(0,ultIdx>=0?ultIdx:0),2);
+  if(ultIdx>=0&&p.ultimateSpell&&SPELL_DB[p.ultimateSpell.id]){
+    const base=SPELL_DB[p.ultimateSpell.id];
+    writeBits(bits,encDelta(p.ultimateSpell.cost-base.cost),4);
+    writeBits(bits,encDelta(p.ultimateSpell.dmg-base.dmg),4);
+  }else{writeBits(bits,encDelta(0),4);writeBits(bits,encDelta(0),4);}
+
+  // Items bitmask (13b)
+  const ownedIds=new Set(p.items.map(i=>i.id));
+  ITEM_ENCODE.forEach(id=>writeBits(bits,ownedIds.has(id)?1:0,1));
+
+  // Potion (2b)
+  const pot=p.potion?.healAmt===30?2:p.potion?1:0;
+  writeBits(bits,pot,2);
+
+  // Total: 3+1+7+4+10 + 3×12 + 11 + 13 + 2 = 87b → ceil(87/6)=15 chars + "J" = 16
+  return 'J'+bitsToStr(bits);
 }
+
 function decodeState(code){
-  if(!code.startsWith('V10-'))return null;
+  if(!code.startsWith('J'))return null;
   try{
-    const json=decodeURIComponent(escape(atob(code.substring(4))));
-    const data=JSON.parse(json);
-    const cls=CLASSES[data.classKey];if(!cls)return null;
-    const p=buildPlayer(data.classKey,'Vous');
-    p.hp=data.hp;p.maxHp=data.maxHp;p.mana=data.mana;p.maxMana=data.maxMana;
-    p.currency=data.currency||0;
-    p.spells=data.spells.map(sd=>{const sp=SPELL_DB[sd.id];if(!sp)return null;return{...sp,cost:sd.cost,dmg:sd.dmg};}).filter(Boolean);
-    if(data.ult&&SPELL_DB[data.ult.id])p.ultimateSpell={...SPELL_DB[data.ult.id],cost:data.ult.cost};
-    p.items=data.items.map(id=>ITEMS_DB[id]).filter(Boolean);
-    p.potion=data.potion||null;
-    return{active:true,classKey:data.classKey,nodeIdx:data.nodeIdx,player:p,eventQueue:shuffleArr([...EVENTS_POOL])};
-  }catch(e){return null;}
+    const bits=strToBits(code.slice(1));
+    if(!bits)return null;
+    let pos=0;
+    const act=readBits(bits,pos,3)+1;pos+=3;
+    const clsIdx=readBits(bits,pos,1);pos+=1;
+    const cls=clsIdx===0?'elem':'necro';
+    const hpHalf=readBits(bits,pos,7);pos+=7;
+    const maxHpBonus=readBits(bits,pos,4)*4;pos+=4;
+    const currency=readBits(bits,pos,10)*4;pos+=10;
+
+    const spellPool=SPELL_ENCODE[cls];
+    const ultPool=ULT_ENCODE[cls];
+    const clsDef=CLASSES[cls];
+
+    // 3 sorts avec deltas
+    const spells=[];
+    for(let i=0;i<3;i++){
+      const idx=readBits(bits,pos,4);pos+=4;
+      const dCost=decDelta(readBits(bits,pos,4));pos+=4;
+      const dDmg=decDelta(readBits(bits,pos,4));pos+=4;
+      const sid=spellPool[Math.min(idx,spellPool.length-1)]||spellPool[0];
+      const base=SPELL_DB[sid];
+      if(base){const sp={...base};sp.cost=Math.max(0,sp.cost+dCost);sp.dmg=Math.max(0,sp.dmg+dDmg);spells.push(sp);}
+    }
+
+    // Ultime avec deltas
+    const hasUlt=readBits(bits,pos,1);pos+=1;
+    const ultIdx=readBits(bits,pos,2);pos+=2;
+    const dUltCost=decDelta(readBits(bits,pos,4));pos+=4;
+    const dUltDmg=decDelta(readBits(bits,pos,4));pos+=4;
+    let ultimateSpell=null;
+    if(hasUlt&&SPELL_DB[ultPool[ultIdx]]){
+      ultimateSpell={...SPELL_DB[ultPool[ultIdx]]};
+      ultimateSpell.cost=Math.max(0,ultimateSpell.cost+dUltCost);
+      ultimateSpell.dmg=Math.max(0,ultimateSpell.dmg+dUltDmg);
+    }
+
+    // Items
+    const items=[];
+    ITEM_ENCODE.forEach(id=>{
+      const has=readBits(bits,pos,1);pos+=1;
+      if(has&&ITEMS_DB[id])items.push({...ITEMS_DB[id]});
+    });
+
+    // Potion
+    const potType=readBits(bits,pos,2);pos+=2;
+    const potion=potType===2?{name:'Potion Majeure',icon:'⚗️',healAmt:30}:potType===1?{name:'Potion de Sang',icon:'🧪',healAmt:15}:null;
+
+    const actData=MAP_STRUCTURE.find(a=>a.act===Math.min(act,5));
+    const nodeIdx=actData?ALL_NODES.indexOf(actData.nodes[0]):0;
+
+    const p=buildPlayer(cls,'Vous');
+    p.hp=Math.min(clsDef.maxHp+maxHpBonus,hpHalf*2);
+    p.maxHp=clsDef.maxHp+maxHpBonus;
+    p.mana=clsDef.startMana;p.maxMana=clsDef.maxMana;
+    p.currency=currency;p.spells=spells;p.ultimateSpell=ultimateSpell;
+    p.items=items;p.potion=potion;
+    items.forEach(it=>{if(it.effect?.maxManaBonus)p.maxMana=Math.max(30,p.maxMana+it.effect.maxManaBonus);});
+    return{active:true,classKey:cls,nodeIdx:Math.max(0,nodeIdx),player:p,eventQueue:shuffleArr([...EVENTS_POOL])};
+  }catch(e){console.error('decodeState:',e);return null;}
 }
+
 function loadCode(){
-  const code=document.getElementById('code-input').value.trim();
+  const code=document.getElementById('code-input').value.trim().toUpperCase().replace(/\s/g,'');
+  // Support ancien format V10- pour rétrocompatibilité
   const err=document.getElementById('code-err');err.style.display='none';
   const state=decodeState(code);
   if(!state){err.style.display='block';return;}
@@ -1562,8 +1719,8 @@ function onSpellClick(si){
       dmg(def,spDmg);
       sp.dmg=origDmg;
       if(G.phase==='over'){render();showEndBattle();return;}
-      setSt(att.def.icon+' '+sp.name+' !');G.phase='busy';render();
-      // Destruction animée : CSS out → feu → chute
+      setSt(att.def.icon+' '+sp.name+' !');G.phase='busy';
+      // Destruction animée : flash → feu → chute (pas de render() ici, destroyWithFireAnim gère tout)
       const count=sp.id==='trait_feu'?3:5;
       destroyNonRed(def,count,G,()=>{
         if(G.phase==='over'){showEndBattle();return;}
@@ -1607,18 +1764,23 @@ function onPotionClick(){
 function onCellClick(r,c){
   if(G.phase==='busy'||G.phase==='over')return;if(!isHuman())return;
   const att=G.players[G.turn];
-  if(G.grid[r][c].frozen&&!att.def.canMoveFrozen)return;
-  if(G.grid[r][c].frozen&&att.def.canMoveFrozen){/* elem can move frozen */}
+  const canMove=att.def.canMoveFrozen;
+  // Bloquer le clic sur une gemme gelée si le joueur ne peut pas les déplacer
+  if(G.grid[r][c].frozen&&!canMove)return;
   if(G.phase==='free'||G.phase==='move')G.phase='move';else return;
   clearHintTimer();
   if(!G.sel){G.sel={r,c};renderGrid();return;}
   const{r:r1,c:c1}=G.sel;G.sel=null;
   if(r1===r&&c1===c){renderGrid();startHintTimer();return;}
   if(Math.abs(r1-r)+Math.abs(c1-c)!==1){
-    if(!(G.grid[r][c].frozen&&!att.def.canMoveFrozen))G.sel={r,c};
+    // Re-sélection : uniquement si la nouvelle cellule n'est pas gelée (ou si le joueur peut déplacer)
+    if(!(G.grid[r][c].frozen&&!canMove))G.sel={r,c};
     renderGrid();startHintTimer();return;
   }
-  if(G.grid[r][c].frozen&&!att.def.canMoveFrozen){renderGrid();startHintTimer();return;}
+  // Vérifier que NI la source NI la destination n'est gelée (sauf Élémentaliste)
+  if(!canMove&&(G.grid[r1][c1].frozen||G.grid[r][c].frozen)){
+    setSb('Gemme gelée — impossible à déplacer.');renderGrid();startHintTimer();return;
+  }
   swapCells(r1,c1,r,c);
   const matches=findMatches(G.grid);
   if(!matches.length){swapCells(r1,c1,r,c);setSb('Aucune combinaison !');renderGrid();startHintTimer();return;}
@@ -1631,7 +1793,22 @@ function onCellClick(r,c){
 // ══════════════════════════════════════════════════════════════════
 function resolveMove(matches,manaTarget,cb){
   resolveCascadeChain(matches,manaTarget,0,false,(had5)=>{
-    if(had5){G.replayCount++;log('bonus','⭐ Match 5+ → +1 rejouer (total: '+G.replayCount+')');notify('notif-bonus','★ REJOUER !',0);}
+    if(had5){
+      G.replayCount++;
+      log('bonus','⭐ Match 5+ → +1 rejouer (total: '+G.replayCount+')');
+      notify('notif-bonus','★ REJOUER !',0);
+      // Pierre de Sang : +4 PV sur match 5+
+      manaTarget.items?.forEach(it=>{
+        if(it.effect?.healOnBonus){heal(manaTarget,it.effect.healOnBonus);log('heal','🩸 Pierre de Sang +'+it.effect.healOnBonus+' PV');}
+      });
+      // Élan : +15 mana sur tour bonus
+      manaTarget.items?.forEach(it=>{
+        if(it.effect?.bonusManaOnBonusTurn){
+          manaTarget.mana=Math.min(manaTarget.maxMana,manaTarget.mana+it.effect.bonusManaOnBonusTurn);
+          log('status','💫 Élan +'+it.effect.bonusManaOnBonusTurn+' mana');
+        }
+      });
+    }
     cb();
   });
 }
@@ -1671,6 +1848,8 @@ function resolveCascadeChain(matches,manaTarget,depth,had5,cb){
     if(isBig){const allCells=[];matches.forEach(m=>m.forEach(c=>allCells.push(c)));spawnBurst5(allCells);}
 
     let totalMana=0;
+    let bonusManaOn4Applied=false;
+    let manaStealApplied=false;
     matches.forEach(m=>{
       const len=m.length;const gid=GEMS[G.grid[m[0].r][m[0].c].gem]?.id;
       const gemName=gid?GEMS.find(g=>g.id===gid)?.name:'?';
@@ -1679,12 +1858,26 @@ function resolveCascadeChain(matches,manaTarget,depth,had5,cb){
       if(gid==='yellow'&&manaTarget.superboltTurns>0){const extra=2*len;mana+=extra;log('status','⚡ Superbolt +'+extra+' mana');}
       totalMana+=mana;
       const tag=manaTag(len,gid,manaTarget.def.specs);const shape=matchShape(m);
-      // item bonusManaOn4
-      if(len>=4)manaTarget.items?.forEach(it=>{if(it.effect?.bonusManaOn4){totalMana+=it.effect.bonusManaOn4;}});
-      // item manaStealOn4
-      if(len>=4)manaTarget.items?.forEach(it=>{if(it.effect?.manaStealOn4){const def=G.players[1-G.turn];def.mana=Math.max(0,def.mana-it.effect.manaStealOn4);log('status','🎯 Vol de mana −'+it.effect.manaStealOn4);}});
       if(depth===0)log('match','◆ '+shape+' '+len+'× '+gemName+(len>=5?' ⭐':'')+' +'+mana+tag);
       else log('cascade','  ↪ C'+depth+' '+len+'× '+gemName+' +'+mana+tag);
+      // Gemme Maudite : +mana sur association 4+
+      if(len>=4&&!bonusManaOn4Applied){
+        manaTarget.items?.forEach(it=>{
+          if(it.effect?.bonusManaOn4){totalMana+=it.effect.bonusManaOn4;log('status','💎 Gemme Maudite +'+it.effect.bonusManaOn4+' mana');}
+        });
+        bonusManaOn4Applied=true;
+      }
+      // Marque du Prédateur : adversaire −mana sur 4+
+      if(len>=4&&!manaStealApplied){
+        manaTarget.items?.forEach(it=>{
+          if(it.effect?.manaStealOn4){
+            const def=G.players[1-G.turn];
+            def.mana=Math.max(0,def.mana-it.effect.manaStealOn4);
+            log('status','🎯 Marque du Prédateur : adversaire −'+it.effect.manaStealOn4+' mana');
+          }
+        });
+        manaStealApplied=true;
+      }
     });
     manaTarget.mana=Math.min(manaTarget.maxMana,manaTarget.mana+totalMana);
     G.comboDepth=(G.comboDepth||0)+1;
@@ -1721,11 +1914,6 @@ function resolveCascadesManaOnly(matches,manaTarget,depth,cb){
 // ══════════════════════════════════════════════════════════════════
 function doEndMove(){
   if(G.phase==='over')return;
-  // healOnBonus items
-  if(G.replayCount>0){
-    G.players[G.turn].items.forEach(it=>{if(it.effect?.healOnBonus){heal(G.players[G.turn],it.effect.healOnBonus);}});
-    G.players[G.turn].items.forEach(it=>{if(it.effect?.bonusManaOnBonusTurn){G.players[G.turn].mana=Math.min(G.players[G.turn].maxMana,G.players[G.turn].mana+it.effect.bonusManaOnBonusTurn);}});
-  }
   setTimeout(()=>{
     if(G.phase==='over')return;
     if(G.replayCount>0){
@@ -1827,53 +2015,87 @@ function heal(target,n){
 function destroyWithFireAnim(cells,G,cb){
   if(!cells.length){cb();return;}
 
-  // 1. Anime CSS out sur toutes les gemmes simultanément
-  cells.forEach(({r,c})=>{const e=cellEl(r,c);if(e){e.classList.remove('out','out5');e.classList.add('out');}});
+  // Mettre à jour les panels (PV/mana) sans recréer la grille
+  renderPanel(0);renderPanel(1);
 
-  // 2. Calculer les délais aléatoires et le moment où la dernière finit
-  const EXPLOSION_DUR=1000; // ms
-  const delays=cells.map(()=>35+Math.floor(Math.random()*65)); // 35–99ms
-  const lastEnd=Math.max(...delays)+EXPLOSION_DUR;
+  // 1. Flash blanc sur les cellules ciblées
+  cells.forEach(({r,c})=>{
+    const e=cellEl(r,c);
+    if(e){
+      e.style.transition='background 0.08s,filter 0.08s';
+      e.style.background='#ffffff';
+      e.style.filter='brightness(3)';
+    }
+  });
 
-  // 3. Vider les cases dans la grille après CSS out (~650ms)
+  // 2. Après le flash (130ms), animation CSS out5
   setTimeout(()=>{
-    cells.forEach(({r,c})=>{G.grid[r][c]={gem:-1,frozen:false};G.gemEffects.delete(r+','+c);});
-    renderGrid(); // affiche les cases vides
-
-    // 4. Lancer chaque explosion avec son délai aléatoire
-    cells.forEach(({r,c},i)=>{
-      setTimeout(()=>spawnFireCell(r,c),delays[i]);
+    cells.forEach(({r,c})=>{
+      const e=cellEl(r,c);
+      if(e){e.style.filter='';e.style.transition='';e.classList.remove('out','out5');e.classList.add('out5');}
     });
 
-    // 5. Quand la dernière explosion est terminée : micro-délai 200ms puis chute
-    setTimeout(()=>{
-      renderAfterMatch(G.grid);
-      setTimeout(cb,500); // laisser la chute se terminer
-    },lastEnd+200);
+    // 3. Délais aléatoires pour les explosions canvas
+    const EXPLOSION_DUR=1000;
+    const delays=cells.map(()=>35+Math.floor(Math.random()*65));
+    const lastEnd=Math.max(...delays)+EXPLOSION_DUR;
 
-  },650); // laisser la CSS out se terminer
+    // 4. Vider les cases dans la grille après l'animation out5 (700ms)
+    setTimeout(()=>{
+      cells.forEach(({r,c})=>{G.grid[r][c]={gem:-1,frozen:false};G.gemEffects.delete(r+','+c);});
+      renderGrid(); // affiche les trous
+
+      // 5. Explosions feu avec délais échelonnés
+      cells.forEach(({r,c},i)=>{
+        setTimeout(()=>spawnFireCell(r,c),delays[i]);
+      });
+
+      // 6. Après toutes les explosions + micro-délai : chute animée
+      setTimeout(()=>{
+        renderAfterMatch(G.grid);
+        setTimeout(cb,500);
+      },lastEnd+200);
+
+    },700);
+  },130);
 }
 
-// Burst feu localisé dans une case — 1 seconde
+// Burst feu localisé dans une case — 1 seconde, particules plus grosses et plus nombreuses
 function spawnFireCell(r,c){
   const{x,y}=cellCenter(r,c);
-  const halfCell=19;
+  const halfCell=20;
   const bx=x-halfCell,by=y-halfCell,bw=halfCell*2,bh=halfCell*2;
-  const colors=['#ff1800','#ff5500','#ff9900','#ffdd00','#ff3300','#ff6600'];
-  // Spawn par vagues sur 1 seconde (toutes les 80ms)
+  const colors=['#ff1800','#ff5500','#ff9900','#ffdd20','#ff3300','#ff8800','#ffcc00'];
+
+  // Burst initial intense
+  for(let i=0;i<20;i++){
+    const angle=Math.random()*Math.PI*2;
+    const spd=1+Math.random()*3;
+    _particles.push({
+      x:x+(Math.random()-.5)*16,y:y+(Math.random()-.5)*16,
+      vx:Math.cos(angle)*spd*0.6,vy:Math.sin(angle)*spd-2,
+      gravity:-0.04,life:150,decay:1.5+Math.random()*2,
+      r:4+Math.random()*7,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      shape:'circle',glow:14,
+      _bx:bx,_by:by,_bw:bw,_bh:bh,
+    });
+  }
+
+  // Flammes continues sur 1 seconde
   let elapsed=0;
   const iv=setInterval(()=>{
-    for(let i=0;i<6;i++){
+    for(let i=0;i<8;i++){
       _particles.push({
         x:bx+Math.random()*bw,
-        y:by+bh*0.4+Math.random()*bh*0.6,
-        vx:(Math.random()-.5)*0.8,
-        vy:-(0.8+Math.random()*2),
-        gravity:-0.02,
-        life:110,decay:2+Math.random()*2,
-        r:2+Math.random()*4,
+        y:by+bh*0.5+Math.random()*bh*0.5,
+        vx:(Math.random()-.5)*1.2,
+        vy:-(1.5+Math.random()*2.5),
+        gravity:-0.05,
+        life:130,decay:2+Math.random()*2,
+        r:3+Math.random()*6,
         color:colors[Math.floor(Math.random()*colors.length)],
-        shape:'circle',glow:8,
+        shape:'circle',glow:12,
         _bx:bx,_by:by,_bw:bw,_bh:bh,
       });
     }
@@ -2044,7 +2266,7 @@ function renderGrid(){
     else if(eff?.type==='corr')cls+=' corr';
     d.className=cls;
     d.style.background=cell.gem<0?'#080510':gd.bg;
-    d.style.borderColor=cell.frozen?'#80c8ff':(eff?.type==='elec'?'#d0a018':eff?.type==='corr'?'#8830a0':gd.brd);
+    d.style.borderColor=gd.brd; // toujours la couleur originale de la gemme
     d.style.color=gd.col;
     d.textContent=cell.gem<0?'':gd.name;d.dataset.r=r;d.dataset.c=c;
     if(G.sel&&G.sel.r===r&&G.sel.c===c)d.classList.add('sel');
@@ -2063,7 +2285,8 @@ function renderGridWithFall(origins){
     let cls='cell';if(cell.frozen)cls+=' fz';else if(eff?.type==='elec')cls+=' elec';else if(eff?.type==='corr')cls+=' corr';
     d.className=cls;
     d.style.background=cell.gem<0?'#080510':gd.bg;
-    d.style.borderColor=cell.frozen?'#80c8ff':gd.brd;d.style.color=gd.col;
+    d.style.borderColor=gd.brd; // toujours couleur originale
+    d.style.color=gd.col;
     d.textContent=cell.gem<0?'':gd.name;d.dataset.r=r;d.dataset.c=c;
     if(G.sel&&G.sel.r===r&&G.sel.c===c)d.classList.add('sel');
     if(!fb)d.addEventListener('click',()=>onCellClick(r,c));
@@ -2251,52 +2474,244 @@ const SFX={
   win(){this._p(()=>{const ac=AUDIO.ctx(),now=ac.currentTime;[0,4,7,12,16,19,24].forEach((s,i)=>{const f=262*Math.pow(2,s/12);AUDIO.osc('square',f,now+i*.1,.4,.25);AUDIO.osc('sine',f*2,now+i*.1,.3,.12);});});},
   combo(depth){this._p(()=>{const ac=AUDIO.ctx(),now=ac.currentTime;const semis=[0,7,12,19,24];const s=semis[Math.min(depth,semis.length-1)];const f=330*Math.pow(2,s/12);AUDIO.osc('square',f,now,.18,.28);AUDIO.osc('sine',f*1.5,now+.04,.12,.18);});},
 };
+// ══════════════════════════════════════════════════════════════════
+//  MUSIC ENGINE — 7 pistes style FM Megadrive approché
+//  combat1-5 (un par acte), boss, event
+// ══════════════════════════════════════════════════════════════════
 const MUSIC={
-  _seq:null,_bar:0,_playing:false,_track:'combat',
-  _scale:[0,1,4,5,7,8,10],_root:55,
-  note(s){return this._root*Math.pow(2,s/12);},
-  _bassP:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,0],_arpP:[0,4,7,4,10,7,4,0,1,5,8,5,10,8,5,1],_leadP:[0,null,7,null,5,4,null,1,0,null,8,null,7,5,null,4],
-  _bossBassP:[1,0,1,0,0,1,0,0,1,0,1,0,0,0,1,0],_bossArpP:[0,7,4,10,7,12,10,7,1,8,5,10,8,12,10,8],_bossLeadP:[12,null,10,7,null,5,null,4,12,null,10,7,null,8,null,5],
-  _evBassP:[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],_evArpP:[0,null,4,null,7,null,4,null,1,null,5,null,8,null,5,null],_evLeadP:[0,null,null,null,4,null,null,null,5,null,null,null,3,null,null,null],
-  start(track='combat'){
+  _seq:null,_bar:0,_playing:false,_track:'combat1',_act:1,
+
+  // Utilitaires FM
+  note(semi,oct=0){return 55*Math.pow(2,(semi+oct*12)/12);},
+  _dc(a){const n=256,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=(Math.PI+a)*x/(Math.PI+a*Math.abs(x));}return c;},
+
+  // Oscillateur FM (modulation de fréquence)
+  fm(ac,dest,carrier,modRatio,modDepth,start,dur,gain,distAmt=20){
+    const mod=ac.createOscillator();mod.type='sine';mod.frequency.value=carrier*modRatio;
+    const modG=ac.createGain();modG.gain.value=carrier*modDepth;
+    mod.connect(modG);
+    const osc=ac.createOscillator();osc.type='sawtooth';osc.frequency.value=carrier;
+    modG.connect(osc.frequency);
+    const ws=ac.createWaveShaper();ws.curve=this._dc(distAmt);ws.oversample='2x';
+    const g=ac.createGain();g.gain.setValueAtTime(gain,start);g.gain.exponentialRampToValueAtTime(0.001,start+dur);
+    osc.connect(ws);ws.connect(g);g.connect(dest);
+    mod.start(start);mod.stop(start+dur+0.01);
+    osc.start(start);osc.stop(start+dur+0.01);
+  },
+
+  // Percussion FM style YM2612
+  kick(ac,dest,t){
+    const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(200,t);o.frequency.exponentialRampToValueAtTime(35,t+0.1);
+    const g=ac.createGain();g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.2);
+    o.connect(g);g.connect(dest);o.start(t);o.stop(t+0.22);
+  },
+  snare(ac,dest,t){
+    AUDIO.noise(t,0.06,0.3,2500,dest);
+    const o=ac.createOscillator();o.type='triangle';o.frequency.setValueAtTime(280,t);o.frequency.exponentialRampToValueAtTime(120,t+0.05);
+    const g=ac.createGain();g.gain.setValueAtTime(0.25,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.08);
+    o.connect(g);g.connect(dest);o.start(t);o.stop(t+0.1);
+  },
+  hihat(ac,dest,t,vol=0.06){AUDIO.noise(t,0.02,vol,10000,dest);},
+
+  start(track='combat1'){
     if(this._playing&&this._track===track)return;
     if(this._playing){this._playing=false;if(this._seq){clearTimeout(this._seq);this._seq=null;}}
     this._track=track;if(!AUDIO.musicOn)return;
     this._playing=true;this._bar=0;this._tick();
   },
-  stop(){this._playing=false;if(this._seq){clearTimeout(this._seq);this._seq=null;}try{const g=AUDIO.musicBus();g.gain.setTargetAtTime(0,AUDIO.ctx().currentTime,.3);setTimeout(()=>{g.gain.value=.38;},1200);}catch(e){}},
+
+  setAct(act){
+    this._act=act;
+    const t='combat'+act;
+    if(this._track.startsWith('combat'))this.start(t);
+  },
+
+  stop(){
+    this._playing=false;if(this._seq){clearTimeout(this._seq);this._seq=null;}
+    try{const g=AUDIO.musicBus();g.gain.setTargetAtTime(0,AUDIO.ctx().currentTime,0.3);setTimeout(()=>{g.gain.value=0.38;},1200);}catch(e){}
+  },
+
   _tick(){
     if(!this._playing||!AUDIO.musicOn)return;
-    try{if(this._track==='boss')this._playBarBoss(this._bar);else if(this._track==='event')this._playBarEvent(this._bar);else this._playBarCombat(this._bar);}catch(e){}
+    try{this._playBar(this._track,this._bar);}catch(e){}
     this._bar=(this._bar+1)%8;
-    const bpm=this._track==='boss'?148:this._track==='event'?88:138;
+    const bpms={combat1:130,combat2:138,combat3:142,combat4:148,combat5:155,boss:160,event:82};
+    const bpm=bpms[this._track]||138;
     this._seq=setTimeout(()=>this._tick(),60000/bpm*4);
   },
-  // ── COMBAT ──
-  _playBarCombat(bar){const ac=AUDIO.ctx(),dest=AUDIO.musicBus(),now=ac.currentTime,s16=60/138/4;
-    this._bassP.forEach((on,i)=>{if(!on)return;const t=now+i*s16;const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.08);const g=ac.createGain();g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.2);const semi=this._scale[(bar*2)%this._scale.length];const bass=ac.createOscillator();bass.type='square';bass.frequency.value=this.note(semi+12);const bg=ac.createGain();bg.gain.setValueAtTime(.25,t);bg.gain.exponentialRampToValueAtTime(.001,t+.3);bass.connect(bg);bg.connect(dest);bass.start(t);bass.stop(t+.35);});
-    this._arpP.forEach((semi,i)=>{const t=now+i*s16;const o=ac.createOscillator();o.type='square';o.frequency.value=this.note(semi+12);const g=ac.createGain();g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+s16*.9);const ws=ac.createWaveShaper();ws.curve=this._dc(20);ws.oversample='2x';o.connect(ws);ws.connect(g);g.connect(dest);o.start(t);o.stop(t+s16);});
-    if(bar%2===1)this._leadP.forEach((semi,i)=>{if(semi===null)return;const t=now+i*s16;const f=this.note(semi+24);const o=ac.createOscillator();o.type='square';o.frequency.value=f;const lfo=ac.createOscillator();lfo.frequency.value=5.5;const lg=ac.createGain();lg.gain.value=3;lfo.connect(lg);lg.connect(o.frequency);const g=ac.createGain();g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+s16*1.8);o.connect(g);g.connect(dest);o.start(t);o.stop(t+s16*2);lfo.start(t);lfo.stop(t+s16*2);});
-    for(let i=0;i<16;i++){if(i%2!==0)continue;const t=now+i*s16;AUDIO.noise(t,.03,.08,8000,dest);}
-    [4,12].forEach(i=>{const t=now+i*s16;AUDIO.noise(t,.06,.22,1800,dest);const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(80,t+.06);const g=ac.createGain();g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.1);});},
-  // ── BOSS — inspiré Genius of Time/Netscape : 148 BPM, groove syncopé, slides ──
-  _playBarBoss(bar){const ac=AUDIO.ctx(),dest=AUDIO.musicBus(),now=ac.currentTime,s16=60/148/4;
-    this._bossBassP.forEach((on,i)=>{if(!on)return;const t=now+i*s16;const kick=ac.createOscillator();kick.type='sine';kick.frequency.setValueAtTime(180,t);kick.frequency.exponentialRampToValueAtTime(35,t+.1);const kg=ac.createGain();kg.gain.setValueAtTime(.9,t);kg.gain.exponentialRampToValueAtTime(.001,t+.18);kick.connect(kg);kg.connect(dest);kick.start(t);kick.stop(t+.2);const semi=this._scale[(bar*3+i)%this._scale.length];const bass=ac.createOscillator();bass.type='sawtooth';bass.frequency.value=this.note(semi+12);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=400;const bg=ac.createGain();bg.gain.setValueAtTime(.22,t);bg.gain.exponentialRampToValueAtTime(.001,t+s16*1.5);bass.connect(f);f.connect(bg);bg.connect(dest);bass.start(t);bass.stop(t+s16*2);});
-    this._bossArpP.forEach((semi,i)=>{const t=now+i*s16;const o=ac.createOscillator();o.type='square';o.frequency.value=this.note(semi+12);const g=ac.createGain();g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+s16*.7);const ws=ac.createWaveShaper();ws.curve=this._dc(35);ws.oversample='2x';o.connect(ws);ws.connect(g);g.connect(dest);o.start(t);o.stop(t+s16);});
-    if(bar%2===0)this._bossLeadP.forEach((semi,i)=>{if(semi===null)return;const t=now+i*s16;const f1=this.note(semi+24),f2=this.note((semi+1)+24);const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f1,t);o.frequency.linearRampToValueAtTime(f2,t+s16*.8);const lfo=ac.createOscillator();lfo.frequency.value=8;const lg=ac.createGain();lg.gain.value=4;lfo.connect(lg);lg.connect(o.frequency);const ws=ac.createWaveShaper();ws.curve=this._dc(15);ws.oversample='2x';const g=ac.createGain();g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+s16*1.5);o.connect(ws);ws.connect(g);g.connect(dest);o.start(t);o.stop(t+s16*2);lfo.start(t);lfo.stop(t+s16*2);});
-    [4,10,12].forEach(i=>{const t=now+i*s16;AUDIO.noise(t,.04,.35,2200,dest);const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(100,t+.04);const g=ac.createGain();g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.08);});
-    for(let i=0;i<16;i++){const t=now+i*s16;AUDIO.noise(t,.025,i%2===0?.1:.06,9000,dest);}
-    if(bar===0){const f=this.note(this._scale[0]+12);const osc=ac.createOscillator();osc.type='sawtooth';osc.frequency.value=f;const lfo=ac.createOscillator();lfo.frequency.value=.5;const lg=ac.createGain();lg.gain.value=2;lfo.connect(lg);lg.connect(osc.frequency);const filt=ac.createBiquadFilter();filt.type='lowpass';filt.frequency.value=300;const dur=60/148*4*8;const g=ac.createGain();g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.18,now+.5);g.gain.linearRampToValueAtTime(0,now+dur);osc.connect(filt);filt.connect(g);g.connect(dest);osc.start(now);osc.stop(now+dur);lfo.start(now);lfo.stop(now+dur);}},
-  // ── ÉVÉNEMENT — 88 BPM, doux et inquiétant ──
-  _playBarEvent(bar){const ac=AUDIO.ctx(),dest=AUDIO.musicBus(),now=ac.currentTime,s16=60/88/4;
-    this._evBassP.forEach((on,i)=>{if(!on)return;const t=now+i*s16;const semi=this._scale[(bar+i)%this._scale.length];const o=ac.createOscillator();o.type='sine';o.frequency.value=this.note(semi);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.3);g.gain.linearRampToValueAtTime(0,t+s16*7);o.connect(g);g.connect(dest);o.start(t);o.stop(t+s16*8);});
-    this._evArpP.forEach((semi,i)=>{if(semi===null)return;const t=now+i*s16;const f=this.note(semi+24);const o=ac.createOscillator();o.type='sine';o.frequency.value=f;const lfo=ac.createOscillator();lfo.frequency.value=1.5;const lg=ac.createGain();lg.gain.value=1.5;lfo.connect(lg);lg.connect(o.frequency);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+.08);g.gain.linearRampToValueAtTime(0,t+s16*1.4);o.connect(g);g.connect(dest);o.start(t);o.stop(t+s16*1.5);lfo.start(t);lfo.stop(t+s16*1.5);});
-    if(bar%2===0)this._evLeadP.forEach((semi,i)=>{if(semi===null)return;const t=now+i*s16;const o=ac.createOscillator();o.type='sine';o.frequency.value=this.note(semi+36);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.15);g.gain.linearRampToValueAtTime(0,t+s16*3.5);o.connect(g);g.connect(dest);o.start(t);o.stop(t+s16*4);});
-    if(bar%4===0){const f=this.note(this._scale[1]+12);const dur=60/88*4*4;const o1=ac.createOscillator();o1.type='sine';o1.frequency.value=f;const o2=ac.createOscillator();o2.type='sine';o2.frequency.value=f*1.007;const lfo=ac.createOscillator();lfo.frequency.value=.25;const lg=ac.createGain();lg.gain.value=2;lfo.connect(lg);lg.connect(o1.frequency);const g=ac.createGain();g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.12,now+1);g.gain.linearRampToValueAtTime(0,now+dur);o1.connect(g);o2.connect(g);g.connect(dest);o1.start(now);o1.stop(now+dur);o2.start(now);o2.stop(now+dur);lfo.start(now);lfo.stop(now+dur);}
-    if(bar%3===0){const o=ac.createOscillator();o.type='sine';o.frequency.value=880;const g=ac.createGain();g.gain.setValueAtTime(.12,now);g.gain.exponentialRampToValueAtTime(.001,now+1.5);o.connect(g);g.connect(dest);o.start(now);o.stop(now+1.6);const o2=ac.createOscillator();o2.type='sine';o2.frequency.value=1320;const g2=ac.createGain();g2.gain.setValueAtTime(.06,now);g2.gain.exponentialRampToValueAtTime(.001,now+1.0);o2.connect(g2);g2.connect(dest);o2.start(now);o2.stop(now+1.1);}},
-  _dc(a){const n=256,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=(Math.PI+a)*x/(Math.PI+a*Math.abs(x));}return c;},
+
+  _playBar(track,bar){
+    const ac=AUDIO.ctx(),dest=AUDIO.musicBus(),now=ac.currentTime;
+    if(track==='event'){this._barEvent(ac,dest,now,bar);return;}
+    if(track==='boss'){this._barBoss(ac,dest,now,bar);return;}
+    const act=parseInt(track.replace('combat',''))||1;
+    this._barCombat(ac,dest,now,bar,act);
+  },
+
+  // ── COMBAT par acte — tonalités et BPM différents ──
+  // Acte 1 : 130 BPM, Ré mineur, intro sombre
+  // Acte 2 : 138 BPM, La phrygien, tendu
+  // Acte 3 : 142 BPM, Mi phrygien, catacombes
+  // Acte 4 : 148 BPM, Si phrygien, citadelle
+  // Acte 5 : 155 BPM, Sol phrygien, final
+  _actRoots:[38,33,28,23,31], // demi-tons depuis La2 (55Hz)
+  _actScales:[
+    [0,2,3,5,7,8,10],  // Acte 1 : dorien
+    [0,1,4,5,7,8,10],  // Acte 2 : phrygien dominant
+    [0,1,3,5,6,8,10],  // Acte 3 : locrien
+    [0,1,4,5,7,8,11],  // Acte 4 : phrygien #7
+    [0,1,4,5,7,9,10],  // Acte 5 : double harmonique
+  ],
+  _actArps:[
+    [0,3,7,10,7,3,5,8, 1,4,8,10,8,4,3,0],
+    [0,4,7,10,12,10,7,4, 1,5,8,12,10,8,5,1],
+    [0,3,6,10,12,10,6,3, 2,5,8,12,11,8,5,2],
+    [0,4,7,11,12,11,7,4, 1,5,8,12,11,8,5,1],
+    [0,4,7,12,16,12,7,4, 1,5,8,12,16,12,8,5],
+  ],
+  _actLeads:[
+    [0,null,3,null,5,3,null,1, 0,null,7,null,5,3,null,0],
+    [12,null,10,7,null,5,null,4, 12,null,10,8,null,7,null,5],
+    [0,null,6,null,5,3,null,1, 2,null,8,null,6,5,null,2],
+    [12,null,11,7,null,5,null,4, 12,null,11,8,null,7,null,5],
+    [16,null,12,null,10,7,null,5, 16,null,12,null,10,9,null,7],
+  ],
+  _bassPs:[
+    [1,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0],
+    [1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,0],
+    [1,0,1,0,0,0,1,0,1,0,0,0,0,1,0,0],
+    [1,0,1,0,0,1,0,0,1,0,1,0,0,0,1,0],
+    [1,0,1,0,1,0,0,0,1,0,1,0,0,1,0,0],
+  ],
+
+  _barCombat(ac,dest,now,bar,act){
+    const ai=act-1;
+    const root=55*Math.pow(2,this._actRoots[ai]/12);
+    const scale=this._actScales[ai];
+    const bpms=[130,138,142,148,155];
+    const s16=60/bpms[ai]/4;
+
+    const noteHz=(semi,oct=0)=>root*Math.pow(2,(semi+oct*12)/12);
+
+    // Basse FM
+    this._bassPs[ai].forEach((on,i)=>{
+      if(!on)return;const t=now+i*s16;
+      const semi=scale[(bar*2+Math.floor(i/4))%scale.length];
+      this.kick(ac,dest,t);
+      this.fm(ac,dest,noteHz(semi,1),2,0.5,t,s16*1.8,0.22,25+ai*5);
+    });
+
+    // Arpège FM
+    this._actArps[ai].forEach((semi,i)=>{
+      const t=now+i*s16;
+      this.fm(ac,dest,noteHz(semi,2),1.5,0.3,t,s16*0.85,0.16,20+ai*4);
+    });
+
+    // Lead FM (barres impaires)
+    if(bar%2===1){
+      this._actLeads[ai].forEach((semi,i)=>{
+        if(semi===null)return;const t=now+i*s16;
+        this.fm(ac,dest,noteHz(semi,3),2,0.4,t,s16*1.6,0.13,15+ai*3);
+      });
+    }
+
+    // Percussions
+    [4,12].forEach(i=>this.snare(ac,dest,now+i*s16));
+    for(let i=0;i<16;i++)this.hihat(ac,dest,now+i*s16,i%2===0?0.07:0.04);
+
+    // Nappe basse FM
+    if(bar===0){
+      const semi=scale[0];
+      this.fm(ac,dest,noteHz(semi,0),1,0.1,now,60/bpms[ai]*4*8,0.15,10);
+    }
+  },
+
+  // ── BOSS — 160 BPM, chromatique, tension maximale ──
+  _barBoss(ac,dest,now,bar){
+    const s16=60/160/4;
+    const root=55*Math.pow(2,28/12); // Mi grave
+    const noteHz=(semi,oct=0)=>root*Math.pow(2,(semi+oct*12)/12);
+    const bassP=[1,0,1,0,0,1,0,0,1,0,1,0,0,0,1,0];
+    const arpP=[0,7,5,10,8,12,10,7, 1,8,6,11,9,12,11,8];
+    const leadP=[12,null,11,8,null,6,null,5, 12,null,11,9,null,8,null,6];
+
+    bassP.forEach((on,i)=>{
+      if(!on)return;const t=now+i*s16;
+      this.kick(ac,dest,t);
+      const semi=[0,0,1,5,7,5,1,0,5][i%9]||0;
+      this.fm(ac,dest,noteHz(semi,1),3,0.8,t,s16*1.5,0.28,40);
+    });
+    arpP.forEach((semi,i)=>{
+      const t=now+i*s16;this.fm(ac,dest,noteHz(semi,2),2,0.6,t,s16*0.7,0.2,35);
+    });
+    if(bar%2===0)leadP.forEach((semi,i)=>{
+      if(semi===null)return;const t=now+i*s16;
+      this.fm(ac,dest,noteHz(semi,3),1.5,0.5,t,s16*1.8,0.15,25);
+    });
+    [4,10,12].forEach(i=>this.snare(ac,dest,now+i*s16));
+    for(let i=0;i<16;i++)this.hihat(ac,dest,now+i*s16,0.08);
+    // Nappe de tension chromatique
+    if(bar===0){
+      [0,1,7].forEach((semi,oi)=>{
+        this.fm(ac,dest,noteHz(semi,0),1,0.05,now+oi*0.15,60/160*4*8,0.12,8);
+      });
+    }
+  },
+
+  // ── EVENT — 82 BPM, doux et inquiétant, gamme diminuée ──
+  _barEvent(ac,dest,now,bar){
+    const s16=60/82/4;
+    const root=55*Math.pow(2,33/12); // La grave
+    const noteHz=(semi,oct=0)=>root*Math.pow(2,(semi+oct*12)/12);
+    const dim=[0,2,3,5,6,8,9,11]; // gamme diminuée
+
+    // Basse rare, très douce
+    if(bar%2===0){
+      const semi=dim[bar%dim.length];
+      this.fm(ac,dest,noteHz(semi,0),1,0.02,now,60/82*4*2,0.15,5);
+    }
+
+    // Arpège lent, notes sine pures
+    [0,null,3,null,6,null,3,null, 2,null,5,null,8,null,5,null].forEach((semi,i)=>{
+      if(semi===null)return;const t=now+i*s16;
+      const o=ac.createOscillator();o.type='sine';o.frequency.value=noteHz(semi,3);
+      const lfo=ac.createOscillator();lfo.frequency.value=2;
+      const lg=ac.createGain();lg.gain.value=2;lfo.connect(lg);lg.connect(o.frequency);
+      const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.09,t+0.1);g.gain.linearRampToValueAtTime(0,t+s16*2.5);
+      o.connect(g);g.connect(dest);o.start(t);o.stop(t+s16*3);lfo.start(t);lfo.stop(t+s16*3);
+    });
+
+    // Mélodie inquiétante (toutes les 4 barres)
+    if(bar%4===0){
+      [0,null,null,2,null,3,null,null,5,null,null,3,null,2,null,null].forEach((semi,i)=>{
+        if(semi===null)return;const t=now+i*s16;
+        this.fm(ac,dest,noteHz(semi,4),1.5,0.2,t,s16*3,0.08,8);
+      });
+    }
+
+    // Nappe continue avec battement
+    if(bar%4===0){
+      const f=noteHz(dim[1],1);const dur=60/82*4*4;
+      [f,f*1.008].forEach(freq=>{
+        const o=ac.createOscillator();o.type='sine';o.frequency.value=freq;
+        const g=ac.createGain();g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(0.1,now+1);g.gain.linearRampToValueAtTime(0,now+dur);
+        o.connect(g);g.connect(dest);o.start(now);o.stop(now+dur);
+      });
+    }
+
+    // Cloche tintante FM
+    if(bar%3===0){
+      this.fm(ac,dest,noteHz(dim[4],4),2,0.1,now,2.5,0.1,3);
+    }
+  },
 };
-function musicCombat(){MUSIC.start('combat');}
+
+function musicForNode(nodeType,act){
+  if(nodeType==='boss')MUSIC.start('boss');
+  else if(nodeType==='event'||nodeType==='elite'||nodeType==='narrative'||nodeType==='shop')MUSIC.start('event');
+  else MUSIC.start('combat'+Math.min(act||1,5));
+}
+function musicCombat(act){MUSIC.start('combat'+Math.min(act||1,5));}
 function musicBoss(){MUSIC.start('boss');}
 function musicEvent(){MUSIC.start('event');}
 function toggleSfx(){AUDIO.sfxOn=!AUDIO.sfxOn;const b=document.getElementById('btn-sfx');if(b)b.classList.toggle('off',!AUDIO.sfxOn);}
@@ -2372,9 +2787,9 @@ const TUT_STEPS=[
   {id:'plateau',title:'1 / 7 — Le Plateau',navBack:false,render(){return`
     <div class="tut-text">Le plateau est une grille de <strong>9×8 gemmes</strong> colorées. Chaque couleur correspond à un type de magie.</div>
     <div class="tut-gem-row">${[
-      {col:'#d84020',bg:'#240806',name:'Feu'},{col:'#70b8f8',bg:'#081624',name:'Glace'},
-      {col:'#d0a018',bg:'#201800',name:'Foudre'},{col:'#30a050',bg:'#081808',name:'Magie'},
-      {col:'#8850c8',bg:'#100618',name:'Nécro'},{col:'#8080a0',bg:'#121218',name:'Physiq.'},
+      {col:'#ff6030',bg:'#2e0a04',name:'Feu'},{col:'#00eeff',bg:'#001e28',name:'Glace'},
+      {col:'#ffd020',bg:'#241a00',name:'Foudre'},{col:'#40e070',bg:'#041a0c',name:'Magie'},
+      {col:'#cc80ff',bg:'#180828',name:'Nécro'},{col:'#dde0e8',bg:'#1a2030',name:'Physiq.'},
     ].map(g=>`<div class="tut-gem-ex" style="background:${g.bg};border-color:${g.col};color:${g.col};">${g.name}</div>`).join('')}</div>
     <div class="tut-hint">Les gemmes de ta spécialité te donnent plus de mana quand tu les associes.</div>
     <button class="gbtn gold" onclick="tutNext()">Suivant →</button>`;
@@ -2386,7 +2801,7 @@ const TUT_STEPS=[
     Si <strong>3 gemmes identiques</strong> s'alignent, elles explosent, vous gagnez du <strong>mana</strong>, et les gemmes du dessus tombent pour combler les vides.</div>
     <div class="tut-hint tut-hint-action">👇 Faites une association pour continuer</div>
     <div id="tut-grid-wrap" style="position:relative;margin:10px auto;width:fit-content;overflow:hidden;">
-      <div id="tut-grid" style="display:grid;grid-template-columns:repeat(${TUT_NC},${TUT_CELL}px);gap:${TUT_GAP}px;background:#0d0b1d;padding:${TUT_PAD}px;border-radius:10px;border:1px solid #251840;"></div>
+      <div id="tut-grid" style="display:grid;grid-template-columns:repeat(${TUT_NC},${TUT_CELL}px);gap:${TUT_GAP}px;background:#182030;padding:${TUT_PAD}px;border-radius:10px;border:1px solid #304060;"></div>
     </div>
     <div id="tut-feedback" style="min-height:22px;text-align:center;font-family:'Cinzel',serif;font-size:10px;color:#60ff90;"></div>`;
   },onMount(){
@@ -2452,7 +2867,7 @@ const TUT_STEPS=[
         <div style="display:flex;gap:4px;justify-content:center;margin:4px 0;">
           <span class="tut-spec-pip" style="background:#d84020;">Feu</span>
           <span class="tut-spec-pip" style="background:#d0a018;">Foudre</span>
-          <span class="tut-spec-pip" style="background:#70b8f8;color:#081624;">Glace</span>
+          <span class="tut-spec-pip" style="background:#0099bb;color:#001e28;">Glace</span>
         </div>
         <div class="tut-class-perk">✓ Peut déplacer les gemmes gelées</div>
         <div class="tut-class-perk">✓ Sorts de destruction et de contrôle</div>
@@ -2533,13 +2948,30 @@ function renderTutStep(){
 
 // ── Grille interactive étape 2 avec gravité ──
 function buildTutGrid(){
-  // Grille 4×6 avec une combi garantie en ligne 1
-  const g=Array.from({length:TUT_NR},()=>Array.from({length:TUT_NC},()=>Math.floor(Math.random()*6)));
-  // Garantir H3 en [1][1-3] : gemme 0 (Feu)
-  g[1][1]=0;g[1][2]=0;g[1][3]=0;
-  // Éviter que [1][0] ou [1][4] soient aussi 0 (pour éviter H4 immédiat)
-  if(g[1][0]===0)g[1][0]=1;
-  if(g[1][4]===0)g[1][4]=2;
+  // Utilise la même logique que safeGem du moteur — pas d'alignement de départ
+  const g=Array.from({length:TUT_NR},()=>Array(TUT_NC).fill(-1));
+  for(let r=0;r<TUT_NR;r++)for(let c=0;c<TUT_NC;c++){
+    const forbidden=new Set();
+    if(c>=2&&g[r][c-1]===g[r][c-2]&&g[r][c-1]>=0)forbidden.add(g[r][c-1]);
+    if(r>=2&&g[r-1][c]===g[r-2][c]&&g[r-1][c]>=0)forbidden.add(g[r-1][c]);
+    const cands=Array.from({length:NG},(_,i)=>i).filter(i=>!forbidden.has(i));
+    g[r][c]=cands[Math.floor(Math.random()*cands.length)]??Math.floor(Math.random()*NG);
+  }
+  // Garantir qu'il existe au moins un coup valide (swap qui crée un alignement)
+  // Forcer : g[2][0]=g[2][1], g[2][3]=g[2][2] → swap [2][1]↔[2][2] crée H3 si g[2][0]=g[2][1]=g[2][2]
+  // Méthode propre : forcer g[2][0]=g[2][1]=X, g[2][3]=X, g[2][2]≠X → swap [2][2]↔[2][3] donne H3 en [2][1-3]
+  const X=Math.floor(Math.random()*NG);
+  g[2][0]=X;
+  // s'assurer [2][1] peut être X (pas de conflit vertical)
+  const ok1=!(g[1][1]===X&&g[0][1]===X);
+  if(ok1)g[2][1]=X;
+  else{const alt=(X+1)%NG;g[2][0]=alt;g[2][1]=alt;}
+  const baseX=g[2][0];
+  g[2][3]=baseX;
+  // [2][2] doit être différent de baseX et ne pas créer d'alignement parasite
+  g[2][2]=(baseX+1)%NG;
+  // [2][4] ne doit pas être baseX (éviter H4 après swap)
+  if(g[2][4]===baseX)g[2][4]=(baseX+2)%NG;
   return g;
 }
 
@@ -2636,43 +3068,43 @@ function tutFillGrid(){
 (()=>{
   const s=document.createElement('style');
   s.textContent=`
-#s-tutorial{background:radial-gradient(ellipse at 50% 0%,#0a0520 0%,#06040d 60%);justify-content:center;}
-.tut-card{background:#0e0918;border:1.5px solid #2a1a50;border-radius:14px;padding:20px 22px;max-width:560px;width:100%;}
+#s-tutorial{background:radial-gradient(ellipse at 50% 0%,#283448 0%,#2a3848 60%);justify-content:center;}
+.tut-card{background:#1e2c3e;border:1.5px solid #2a1a50;border-radius:14px;padding:20px 22px;max-width:560px;width:100%;}
 .tut-title{font-family:'Cinzel',serif;font-size:15px;color:#e0c0ff;text-align:center;margin-bottom:13px;}
 .tut-body{display:flex;flex-direction:column;align-items:center;gap:11px;}
 .tut-text{font-size:12px;color:#c0b0e0;line-height:1.7;text-align:center;}
-.tut-hint{font-size:10px;color:#8060a0;font-style:italic;text-align:center;background:#0a0612;border-radius:6px;padding:7px 12px;border-left:3px solid #5030a0;width:100%;}
+.tut-hint{font-size:10px;color:#8060a0;font-style:italic;text-align:center;background:#182436;border-radius:6px;padding:7px 12px;border-left:3px solid #5030a0;width:100%;}
 .tut-hint-action{color:#ffd700;border-left-color:#a08000;background:#0e0a00;}
 .tut-gem-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
 .tut-gem-ex{width:54px;height:34px;border-radius:6px;border:1.5px solid;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:9px;font-weight:700;}
-.tut-panel-example{background:#140e28;border:2px solid #4a2880;border-radius:10px;padding:10px 14px;width:185px;}
+.tut-panel-example{background:#1a2840;border:2px solid #4a5888;border-radius:10px;padding:10px 14px;width:185px;}
 .tut-spell-ex{width:100%;padding:4px 6px;border-radius:5px;background:#1e1040;color:#e0c0ff;font-size:8px;font-family:'Crimson Pro',serif;margin-bottom:2px;border:2px solid #5030a0;border-left:3px solid;}
 .typed-fire{border-left-color:#d84020!important;}.typed-lightning{border-left-color:#d0a018!important;}
-.tut-mana-table{background:#0a0612;border-radius:8px;padding:8px 14px;width:100%;max-width:320px;}
+.tut-mana-table{background:#182436;border-radius:8px;padding:8px 14px;width:100%;max-width:320px;}
 .tut-mana-row{display:flex;justify-content:space-between;font-size:11px;color:#c0b0e0;padding:3px 0;border-bottom:1px solid #1a1030;}
 .tut-mana-row:last-child{border-bottom:none;}
 .tut-special-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
-.tut-special-card{background:#0a0612;border:1px solid #2a1040;border-radius:10px;padding:10px;width:145px;text-align:center;}
+.tut-special-card{background:#182436;border:1px solid #344060;border-radius:10px;padding:10px;width:145px;text-align:center;}
 .tut-gem-special{width:44px;height:44px;border-radius:6px;border:1.5px solid;display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 6px;}
-.fz-demo{border-color:#80c8ff;background:#081624;animation:ice-pulse 1.6s ease-in-out infinite alternate;}
+.fz-demo{border-color:#0099bb;background:#001e28;animation:ice-pulse 1.6s ease-in-out infinite alternate;}
 .elec-demo{border-color:#d0a018;background:#201800;animation:elec-pulse 0.8s ease-in-out infinite alternate;}
 .corr-demo{border-color:#8830a0;background:#100618;animation:corr-pulse 1.2s ease-in-out infinite alternate;}
 .tut-special-name{font-family:'Cinzel',serif;font-size:9px;color:#e0c0ff;margin-bottom:4px;}
 .tut-special-desc{font-size:9px;color:#8060a0;line-height:1.4;}
 .tut-class-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
-.tut-class-card{background:#0a0612;border:1px solid #3a1870;border-radius:12px;padding:12px;width:190px;text-align:center;}
+.tut-class-card{background:#182436;border:1px solid #3a4878;border-radius:12px;padding:12px;width:190px;text-align:center;}
 .tut-class-name{font-family:'Cinzel',serif;font-size:10px;color:#e0c0ff;margin:5px 0 2px;}
 .tut-class-stats{font-size:9px;color:#6040a0;margin-bottom:5px;}
 .tut-class-specs{font-size:8px;color:#8060a0;margin-bottom:2px;}
 .tut-spec-pip{font-size:8px;font-family:'Cinzel',serif;font-weight:700;padding:2px 6px;border-radius:6px;color:#fff;}
 .tut-class-perk{font-size:9px;color:#a080c0;text-align:left;padding:2px 0;line-height:1.4;}
 .tut-flow{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;max-width:360px;}
-.tut-flow-step{display:flex;align-items:center;gap:10px;background:#0a0612;border:1px solid #2a1040;border-radius:8px;padding:8px 14px;width:100%;font-size:11px;color:#c0b0e0;}
+.tut-flow-step{display:flex;align-items:center;gap:10px;background:#182436;border:1px solid #344060;border-radius:8px;padding:8px 14px;width:100%;font-size:11px;color:#c0b0e0;}
 .tut-flow-bonus{border-color:#a07000;background:#0e0a00;color:#ffd700;}
 .tut-flow-num{font-family:'Cinzel',serif;font-size:13px;color:#b060f0;min-width:20px;text-align:center;}
 .tut-flow-arrow{font-size:16px;color:#4a2880;}
 .tut-node-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
-.tut-node-ex{background:#0a0612;border:1px solid #2a1040;border-radius:10px;padding:8px;width:85px;text-align:center;font-family:'Cinzel',serif;font-size:9px;color:#c0a0ff;}
+.tut-node-ex{background:#182436;border:1px solid #344060;border-radius:10px;padding:8px;width:85px;text-align:center;font-family:'Cinzel',serif;font-size:9px;color:#c0a0ff;}
   `;
   document.head.appendChild(s);
 })();
